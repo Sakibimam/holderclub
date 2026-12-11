@@ -22,7 +22,7 @@ once, and stays unnamed.
 | Sell the shares | Anyone can evict | That seat leaves the group before the next relayed action |
 
 Polls are holder sentiment. They are not a shareholder vote and carry no company right. Membership grants club
-benefits only. The app and its relay API geofence the United States.
+benefits only. Club rooms and the relay API are closed to the United States.
 
 ## Rooms
 

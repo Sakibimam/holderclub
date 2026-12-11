@@ -157,8 +157,12 @@ test("a member opens a poll through the relayer, once a day", { timeout: 120_000
 test("requests from the United States are refused", async () => {
   const res = await relay({ kind: "post" }, { "x-vercel-ip-country": "US" });
   assert.equal(res.status, 451);
-  for (const path of ["/", "/clubs", "/club/0", "/club/0/board", "/club/0/perks", "/club/0/members", "/club/0/note/0", "/club/0/note/0/opengraph-image", "/club/0/polls", "/club/0/poll/0", "/club/0/poll/0/opengraph-image", "/ticket", "/host", "/how-it-works", "/photos/knocker.webp"]) {
+  for (const path of ["/club/0", "/club/0/board", "/club/0/perks", "/club/0/members", "/club/0/polls", "/ticket", "/host", "/api/relay", "/club/0/poll/0/x"]) {
     assert.equal((await fetch(APP + path, { headers: { "x-vercel-ip-country": "US" } })).status, 451, path);
+  }
+  // reading is open: the landing, the directory, how it works, and shared poll and note pages
+  for (const path of ["/", "/clubs", "/how-it-works", "/club/0/note/0", "/club/0/poll/0", "/club/0/poll/0/opengraph-image", "/photos/knocker.webp"]) {
+    assert.notEqual((await fetch(APP + path, { headers: { "x-vercel-ip-country": "US" } })).status, 451, path);
   }
 });
 
