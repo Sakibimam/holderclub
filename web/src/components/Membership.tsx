@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useReadContract, useSwitchChain, useWriteContract, usePublicClient } from "wagmi";
+import { useBlock, useReadContract, useSwitchChain, useWriteContract, usePublicClient } from "wagmi";
 import { base } from "wagmi/chains";
 import { clubAbi, shareAbi } from "@/lib/abi";
 import { DATA_SUFFIX, HOLDERCLUB } from "@/lib/chain";
@@ -25,7 +25,6 @@ export function Membership({ clubId, club, symbol, wallet, commitments, onIdenti
   const { switchChainAsync } = useSwitchChain();
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
-  const [now, setNow] = useState(0);
   const [backup, setBackup] = useState("");
   const tried = useRef(0);
 
@@ -37,15 +36,10 @@ export function Membership({ clubId, club, symbol, wallet, commitments, onIdenti
   });
   const [bound, , joinedAt, leaf] = member.data ?? [0n, 0n, 0n, 0n];
   const waiting = joinedAt > 0n && leaf === 0n;
-  const left = waiting ? Math.max(0, Number(joinedAt) + SEASON + 3 - now) : 0;
-
-  useEffect(() => {
-    if (!waiting) return;
-    const tick = () => setNow(Math.floor(Date.now() / 1000));
-    tick();
-    const t = setInterval(tick, 1000);
-    return () => clearInterval(t);
-  }, [waiting]);
+  // The season is measured on chain time, which is what the contract checks.
+  const block = useBlock({ query: { enabled: waiting, refetchInterval: 2_000 } });
+  const now = block.data ? Number(block.data.timestamp) : 0;
+  const left = waiting && now ? Math.max(0, Number(joinedAt) + SEASON - now) : SEASON;
 
   async function run(label: string, fn: () => Promise<unknown>) {
     setBusy(label);

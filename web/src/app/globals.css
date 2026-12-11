@@ -78,7 +78,7 @@ input, textarea { width: 100%; padding: 12px; border-radius: 4px; border: 1px so
 .club-head p { font-size: 18px; color: var(--dim); }
 .club-head p b { color: var(--text); font-family: var(--mono); font-weight: 500; }
 .club-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; padding-top: 32px; align-items: start; }
-@media (max-width: 820px) { .club-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 820px) { .club-body { grid-template-columns: minmax(0, 1fr); } .club-body > aside { order: -1; } }
 aside { display: grid; gap: 20px; }
 .card { background: var(--room-2); border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
 .card h3, .board h3 { font-size: 24px; margin-bottom: 12px; }
