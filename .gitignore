@@ -1,0 +1,13 @@
+.env
+.env*.local
+node_modules
+.next
+.progress/
+out/
+cache/
+broadcast/
+.tools/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
