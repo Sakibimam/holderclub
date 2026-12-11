@@ -30,4 +30,4 @@ Perks are tickets. Claim anonymously, hand the code to the host, get admitted on
 
 Open to holders outside the United States. Club benefits only, no voting or company rights.
 
-https://holderclub.darkbook.io
+https://holderclub.vercel.app
