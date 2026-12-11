@@ -1,0 +1,146 @@
+{
+ "5b83c6a81ef6a023": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://x.com/jensenscats/status/2126398755595325691",
+  "file": "DEMAND.md",
+  "line": 5,
+  "at": "2026-12-11"
+ },
+ "9effa26db4673a18": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://x.com/base/status/2126374204656472551",
+  "file": "DEMAND.md",
+  "line": 12,
+  "at": "2026-12-11"
+ },
+ "e1bcd1f4f7303085": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://x.com/Stonks_Exchange/status/2127511143723987111",
+  "file": "DEMAND.md",
+  "line": 19,
+  "at": "2026-12-11"
+ },
+ "fdf2975859ac2c77": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://www.reddit.com/r/DeFi/comments/1qlxvre/how_a_discord_verification_drained_my_wallet",
+  "file": "DEMAND.md",
+  "line": 26,
+  "at": "2026-12-11"
+ },
+ "2a8944ccaa622cde": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://www.reddit.com/r/solana/comments/1qgr7jc/built_social_communication_platform_on_solana",
+  "file": "DEMAND.md",
+  "line": 33,
+  "at": "2026-12-11"
+ },
+ "3ebb8b62a78ae8d3": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://blog.web3wagmi.com/guild-review",
+  "file": "DEMAND.md",
+  "line": 40,
+  "at": "2026-12-11"
+ },
+ "8a2247cc21a2040d": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://blog.collab.land/verify-without-risk-using-delegate-with-collab-land",
+  "file": "DEMAND.md",
+  "line": 47,
+  "at": "2026-12-11"
+ },
+ "10df8dff4781e7f0": {
+  "ok": true,
+  "why": "quote found",
+  "url": "https://arxiv.org/abs/2606.10172",
+  "file": "DEMAND.md",
+  "line": 54,
+  "at": "2026-12-11"
+ },
+ "bbf417d0a57e462c": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://github.com/semaphore-protocol/semaphore/releases/tag/v4.14.5",
+  "file": "EDGE.md",
+  "line": 5,
+  "at": "2026-12-11"
+ },
+ "ea7e7bcd2afe0edc": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://github.com/base/base-std/releases/tag/v2.0.0-Denim",
+  "file": "EDGE.md",
+  "line": 12,
+  "at": "2026-12-11"
+ },
+ "6ea7db81dae8b886": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://github.com/wevm/ox/releases/tag/ox%401.10.3",
+  "file": "EDGE.md",
+  "line": 19,
+  "at": "2026-12-11"
+ },
+ "a89f54892a531d23": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://github.com/base/account-sdk/releases/tag/account-v2.6.0",
+  "file": "EDGE.md",
+  "line": 26,
+  "at": "2026-12-11"
+ },
+ "8aaacb334a175ff4": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://github.com/noir-lang/noir",
+  "file": "EDGE.md",
+  "line": 33,
+  "at": "2026-12-11"
+ },
+ "828cbeace5e7029c": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://github.com/zkmopro/mopro/releases/tag/mopro-ffi-v0.3.7",
+  "file": "EDGE.md",
+  "line": 40,
+  "at": "2026-12-11"
+ },
+ "3580022639735420": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://github.com/wevm/viem/releases/tag/viem%402.58.11",
+  "file": "EDGE.md",
+  "line": 47,
+  "at": "2026-12-11"
+ },
+ "651228f15e98d0b9": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://arxiv.org/abs/2606.10172",
+  "file": "EDGE.md",
+  "line": 54,
+  "at": "2026-12-11"
+ },
+ "f5cbd38f5c806518": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://x.com/base/status/2126374204656472551",
+  "file": "USERS.md",
+  "line": 14,
+  "at": "2026-12-11"
+ },
+ "7e8a04ff68e19a0c": {
+  "ok": true,
+  "why": "reachable",
+  "url": "https://www.reddit.com/r/FIREUK/comments/1qea0pn/we_all_like_freebies",
+  "file": "USERS.md",
+  "line": 19,
+  "at": "2026-12-11"
+ }
+}
