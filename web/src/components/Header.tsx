@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useAccount, useConnect, useDisconnect } from "wagmi";
+import { useAccount, useDisconnect } from "wagmi";
 import { short } from "@/lib/format";
+import { WalletPicker } from "./WalletPicker";
 
 export function Header() {
   const { address } = useAccount();
-  const { connectors, connect, isPending } = useConnect();
   const { disconnect } = useDisconnect();
   return (
     <header className="top">
@@ -20,11 +20,7 @@ export function Header() {
         <button className="btn ghost mono" onClick={() => disconnect()} title="Disconnect">{short(address)} · disconnect</button>
       ) : (
         <span className="connect">
-          {connectors.map((c) => (
-            <button key={c.uid} className="btn ghost" disabled={isPending} onClick={() => connect({ connector: c })}>
-              {c.id === "injected" ? "Browser wallet" : c.name}
-            </button>
-          ))}
+          <WalletPicker className="btn ghost" />
         </span>
       )}
     </header>
