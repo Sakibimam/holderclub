@@ -15,7 +15,7 @@ export function useClubWrite() {
   const [error, setError] = useState("");
   const [hash, setHash] = useState<Hex>();
 
-  async function run(functionName: "createClub" | "addPerk" | "redeem", args: readonly unknown[]) {
+  async function run(functionName: "createClub" | "addPerk" | "redeem" | "openPoll", args: readonly unknown[]) {
     setError("");
     setHash(undefined);
     try {

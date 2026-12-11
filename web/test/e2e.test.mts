@@ -6,7 +6,7 @@ import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { Identity } from "@semaphore-protocol/identity";
 import { Attribution } from "ox/erc8021";
-import { createPublicClient, createTestClient, createWalletClient, http, keccak256, parseAbi, parseEther, toBytes, type Address, type Hex } from "viem";
+import { createPublicClient, createTestClient, createWalletClient, encodeAbiParameters, http, keccak256, parseAbi, parseEther, toBytes, type Address, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
 import { clubAbi } from "../src/lib/abi.ts";
@@ -128,10 +128,36 @@ test("a perk claim stamps a ticket", { timeout: 120_000 }, async () => {
   assert.equal(await read<bigint>("ticketPerk", [ticket]), 1n);
 });
 
+test("a vote is counted once, with no member wallet attached", { timeout: 120_000 }, async () => {
+  const proof = await prove(identity, await commitments(), 1n, await read<bigint>("voteScope", [0n]));
+  const body = { kind: "vote", pollId: 0, option: 1, proof };
+  assert.equal((await relay({ ...body, option: 2 })).body.error, "WrongMessage", "the relayer cannot move a vote");
+  const res = await relay(body);
+  assert.equal(res.status, 200, res.body.error);
+  await sentByRelayer(res.body.hash);
+  assert.equal((await relay(body)).body.error, "NullifierSpent");
+  const polls = await read<{ votes: bigint[] }[]>("polls");
+  assert.deepEqual(polls[0].votes, [0n, 1n, 0n]);
+});
+
+test("a member opens a poll through the relayer, once a day", { timeout: 120_000 }, async () => {
+  const block = await pub.getBlock();
+  const question = "Add on the next dip?";
+  const options = ["Yes", "No"];
+  const closesAt = block.timestamp + 86_400n;
+  const message = BigInt(keccak256(encodeAbiParameters([{ type: "string" }, { type: "string[]" }, { type: "uint64" }], [question, options, closesAt])));
+  const scope = await read<bigint>("proposalScope", [0n, block.timestamp / 86_400n]);
+  const proof = await prove(identity, await commitments(), message, scope);
+  const res = await relay({ kind: "propose", clubId: 0, question, options, closesAt, proof });
+  assert.equal(res.status, 200, res.body.error);
+  await sentByRelayer(res.body.hash);
+  assert.equal((await read<{ question: string }[]>("polls")).at(-1)!.question, question);
+});
+
 test("requests from the United States are refused", async () => {
   const res = await relay({ kind: "post" }, { "x-vercel-ip-country": "US" });
   assert.equal(res.status, 451);
-  for (const path of ["/", "/clubs", "/club/0", "/club/0/board", "/club/0/perks", "/club/0/members", "/club/0/note/0", "/club/0/note/0/opengraph-image", "/ticket", "/host", "/how-it-works", "/photos/knocker.webp"]) {
+  for (const path of ["/", "/clubs", "/club/0", "/club/0/board", "/club/0/perks", "/club/0/members", "/club/0/note/0", "/club/0/note/0/opengraph-image", "/club/0/polls", "/club/0/poll/0", "/club/0/poll/0/opengraph-image", "/ticket", "/host", "/how-it-works", "/photos/knocker.webp"]) {
     assert.equal((await fetch(APP + path, { headers: { "x-vercel-ip-country": "US" } })).status, 451, path);
   }
 });
@@ -149,6 +175,16 @@ test("every room renders what the chain holds", { timeout: 400_000 }, async () =
   assert.ok((await page("/club/0/note/0")).includes("A TSLAc holder wrote"));
   assert.match(await page("/club/0/perks"), /The perks desk/);
   assert.match(await page("/club/0/members"), /1 seat/);
+  const result = 'TSLAc holders, verified onchain: 100% say &quot;Bad&quot;.';
+  assert.ok((await page("/club/0/poll/0")).includes(result), "poll page states the result");
+  assert.ok((await page("/club/0/polls")).includes("Add on the next dip?"));
+  assert.ok((await page("/club/0/polls")).includes("1 of 1 member voted"));
+  for (const path of ["/club/0/poll/0", "/club/0/note/0"]) {
+    const url = (await page(path)).match(/property="og:image" content="([^"]+)"/)![1].replaceAll("&amp;", "&");
+    const card = await fetch(APP + new URL(url).pathname + new URL(url).search);
+    assert.equal(card.headers.get("content-type"), "image/png", path);
+    assert.ok((await card.arrayBuffer()).byteLength > 10_000);
+  }
 });
 
 test("selling the shares closes the seat before the next action", { timeout: 120_000 }, async () => {

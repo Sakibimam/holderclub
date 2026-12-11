@@ -6,8 +6,10 @@ import { Door } from "@/components/Door";
 import { DoorCheck } from "@/components/DoorCheck";
 import { Foot } from "@/components/Foot";
 import { Note } from "@/components/Note";
+import { PollBars } from "@/components/PollBars";
 import { Story } from "@/components/Story";
-import { basescan, HOLDERCLUB, OPENING, RULES, SEMAPHORE } from "@/lib/chain";
+import { basescan, HOLDERCLUB, OPENING, RULES, SEMAPHORE, SENTIMENT_NOTE } from "@/lib/chain";
+import { type Poll, turnout } from "@/lib/poll";
 import { shares, usd, wholeShares, when } from "@/lib/format";
 import { getClubs, getStocks, valueOf } from "@/lib/read";
 
@@ -33,7 +35,7 @@ export default async function Landing() {
           <h1>The club knows you hold. <span>It never learns which one you are.</span></h1>
           <div className="hero-body">
             <div className="hero-copy">
-              <p>Private clubs for TSLAc, NVDAc and AAPLc holders on Base. Post and claim as one of them.</p>
+              <p>Private clubs for TSLAc, NVDAc and AAPLc holders on Base. Vote, post and claim as one of them.</p>
               <div className="row">
                 <Link className="btn brass big" href="/clubs">Launch app <ArrowRight size={20} aria-hidden /></Link>
                 <a className="btn quiet big" href="#story">Watch the wallet leave</a>
@@ -62,6 +64,26 @@ export default async function Landing() {
           )}
         </section>
 
+        {live && (
+          <section className="band" id="polls">
+            <h2>What verified holders think</h2>
+            <p className="band-lede">One vote per proven holder, counted on Base, with no wallet next to any answer. {SENTIMENT_NOTE}</p>
+            <div className="poll-wall">
+              {clubs.slice(0, 3).map((c) => {
+                const poll: Poll = c.open?.polls[0] ?? { id: -1, clubId: c.id, ...OPENING[c.id].poll, votes: OPENING[c.id].poll.options.map(() => 0), voted: 0, closesAt: 0 };
+                return (
+                  <article key={c.id} className="poll">
+                    <span className="nameplate">{c.symbol}</span>
+                    <h3><Link href={poll.id < 0 ? `/club/${c.id}/polls` : `/club/${c.id}/poll/${poll.id}`}>{poll.question}</Link></h3>
+                    {c.open ? <PollBars poll={poll} /> : <ul className="choices">{poll.options.map((x) => <li key={x}>{x}</li>)}</ul>}
+                    <p className="poll-meta"><span>{c.open ? turnout(poll, c.open.members) : "Voting opens with the club"}</span></p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         <section className="band deep" id="story">
           <h2>The wallet leaves. The proof stays.</h2>
           <p className="band-lede">Token gates keep your wallet next to your handle. Here the wallet is checked at the door and never comes in.</p>
@@ -75,6 +97,7 @@ export default async function Landing() {
           <div>
             <h2>Rooms to use, every day</h2>
             <ul className="rooms-list big-list">
+              <li><Link href="/club/0/polls">The polls</Link> <span>Ask the holders. One vote per seat, and anyone can read the result.</span></li>
               <li><Link href="/club/0/board">The board</Link> <span>Anyone can read. A member pins up to {RULES.notesPerDay} notes a day, and each one can be shared by link.</span></li>
               <li><Link href="/club/0/perks">The perks desk</Link> <span>One claim per seat. The claim becomes a ticket only you can show.</span></li>
               <li><Link href="/club/0/members">The members wall</Link> <span>Identical brass plates. The more plates, the better you are hidden.</span></li>
@@ -103,7 +126,7 @@ export default async function Landing() {
             <Link className="btn ink big" href="/host">Open the host desk</Link>
           </div>
           <figure className="stubs-photo">
-            <Image src="/photos/stubs.webp" alt="Two numbered theatre ticket stubs and their envelope from the 1910s" width={900} height={1096} sizes="(max-width: 900px) 100vw, 36vw" loading="eager" />
+            <Image src="/photos/ticket-stubs.webp" alt="Two numbered theatre ticket stubs and their envelope from the 1910s" width={869} height={1059} sizes="(max-width: 900px) 100vw, 36vw" loading="eager" />
           </figure>
         </section>
 
@@ -160,7 +183,7 @@ export default async function Landing() {
           <a href="https://commons.wikimedia.org/w/index.php?curid=37789387">lion knocker</a> by Slaunger (CC BY-SA 3.0),{" "}
           <a href="https://commons.wikimedia.org/w/index.php?curid=154960541">Westmount Public Library</a> by Rodrigo.Argenton (CC BY-SA 4.0),{" "}
           <a href="https://commons.wikimedia.org/w/index.php?curid=164192018">theatre tickets</a> by Steve Shook (CC BY 2.0),{" "}
-          <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/203064079">door knocker, Venice</a> by Tomasz Chralowicz (CC BY-SA 4.0). Resized.
+          <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/203064079">door knocker, Venice</a> by Tomasz Chralowicz (CC BY-SA 4.0). Resized; the tickets are cut from their backdrop.
         </p>
       </Foot>
     </div>

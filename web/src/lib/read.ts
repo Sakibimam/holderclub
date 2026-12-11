@@ -3,7 +3,10 @@ import { cache } from "react";
 import { parseAbi, type Address } from "viem";
 import { clubAbi, feedAbi, shareAbi } from "./abi";
 import { HOLDERCLUB, OPENING, stockOf, STOCKS } from "./chain";
+import { type Poll, toPoll } from "./poll";
 import { pub } from "./server";
+
+export type { Poll };
 
 const supplyAbi = parseAbi(["function totalSupply() view returns (uint256)"]);
 const ALL = 4294967295n;
@@ -27,7 +30,7 @@ export type Club = {
   token: Address;
   name: string;
   minShares: bigint;
-  open: null | { host: Address; members: number; shares: bigint; notes: Note[]; perks: Perk[] };
+  open: null | { host: Address; members: number; shares: bigint; notes: Note[]; perks: Perk[]; polls: Poll[] };
 };
 
 /** USD value of a number of underlying shares: tokens (shares / multiplier) at the NAV per token. */
@@ -68,9 +71,10 @@ export const getStocks = cache(async (): Promise<{ block: bigint; stocks: Stock[
 /** Every club. Before the contract address is set, the three opening clubs with nothing inside yet. */
 export const getClubs = cache(async (): Promise<Club[]> => {
   if (!HOLDERCLUB) return OPENING.map(({ id, symbol, token, name, minShares }) => ({ id, symbol, token, name, minShares, open: null }));
-  const [clubs, perks] = await Promise.all([
+  const [clubs, perks, polls] = await Promise.all([
     pub.readContract({ address: HOLDERCLUB, abi: clubAbi, functionName: "clubs" }),
     pub.readContract({ address: HOLDERCLUB, abi: clubAbi, functionName: "perks" }),
+    pub.readContract({ address: HOLDERCLUB, abi: clubAbi, functionName: "polls" }),
   ]);
   const all = await Promise.all(
     clubs.map(async (c, id) => {
@@ -92,6 +96,7 @@ export const getClubs = cache(async (): Promise<Club[]> => {
           shares,
           notes: posts.map((p, n) => ({ n, at: p.at, text: p.text })).reverse(),
           perks: perks.map((p, pid) => ({ ...p, id: pid })).filter((p) => p.clubId === BigInt(id)),
+          polls: polls.map(toPoll).filter((p) => p.clubId === id).reverse(),
         },
       };
     }),
@@ -106,6 +111,12 @@ export const getNote = async (id: string, n: string) => {
   const club = await getClub(id);
   const note = /^\d+$/.test(n) ? club?.open?.notes.find((x) => x.n === Number(n)) : undefined;
   return club && note ? { club, note } : undefined;
+};
+
+export const getPoll = async (id: string, n: string) => {
+  const club = await getClub(id);
+  const poll = /^\d+$/.test(n) ? club?.open?.polls.find((x) => x.id === Number(n)) : undefined;
+  return club && poll ? { club, poll } : undefined;
 };
 
 /** The newest transaction the relayer sent to the club contract, found from its events. */
@@ -129,5 +140,6 @@ export const getRelayedTx = cache(async (): Promise<`0x${string}` | undefined> =
 const eventsAbi = parseAbi([
   "event Posted(uint256 indexed clubId, uint256 indexed postId)",
   "event Claimed(uint256 indexed perkId, bytes32 ticket)",
+  "event Voted(uint256 indexed pollId, uint256 option)",
   "event Activated(uint256 indexed clubId, address indexed wallet)",
 ]);

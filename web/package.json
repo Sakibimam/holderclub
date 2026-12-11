@@ -18,7 +18,6 @@
     "@semaphore-protocol/proof": "^4.14.5",
     "@tanstack/react-query": "^5.108.2",
     "@walletconnect/ethereum-provider": "^2.26.1",
-    "motion": "^15.0.0",
     "next": "^16.4.6",
     "ox": "^1.8.19",
     "poseidon-lite": "^0.3.0",

@@ -9,7 +9,7 @@ const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://holderclub.vercel.app"),
   title: { default: "Holder Club. Private clubs for tokenized stock holders on Base", template: "%s · Holder Club" },
-  description: "Show your TSLAc, NVDAc or AAPLc shares at the door once. Then post and claim perks as one of the members, with no wallet attached.",
+  description: "Show your TSLAc, NVDAc or AAPLc shares at the door once. Then vote, post and claim perks as one of the members, with no wallet attached.",
   openGraph: { siteName: "Holder Club", type: "website" },
   twitter: { card: "summary_large_image" },
 };

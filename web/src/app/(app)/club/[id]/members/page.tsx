@@ -23,7 +23,7 @@ export default async function Members({ params }: { params: Promise<{ id: string
     </ul>
   );
   if (!club.open) {
-    return <Closed title="The members wall">{facts}</Closed>;
+    return <Closed id={club.id} title="The members wall">{facts}</Closed>;
   }
   return (
     <>

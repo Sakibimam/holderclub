@@ -15,7 +15,7 @@ function relayer() {
 }
 
 /** Simulates first, so a request that would revert costs no gas, then sends and waits for success. */
-export async function send(functionName: "activate" | "evict" | "post" | "claim", args: readonly unknown[]): Promise<Hex> {
+export async function send(functionName: "activate" | "evict" | "post" | "claim" | "vote" | "proposePoll", args: readonly unknown[]): Promise<Hex> {
   const { account, wallet } = relayer();
   const call = { account, address: HOLDERCLUB!, abi: clubAbi, functionName, args, dataSuffix: DATA_SUFFIX } as never;
   await pub.simulateContract(call);

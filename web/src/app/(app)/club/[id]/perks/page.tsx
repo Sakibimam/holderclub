@@ -19,7 +19,7 @@ export default async function PerksPage({ params }: { params: Promise<{ id: stri
   if (!club.open) {
     const perk = OPENING[club.id].perk;
     return (
-      <Closed title="The perks desk">
+      <Closed id={club.id} title="The perks desk">
         <article className="stub">
           <h3>{perk.title}</h3>
           <p>{String(perk.supply)} seats, one claim per member. The opening perk of the {club.symbol} club.</p>

@@ -27,6 +27,14 @@ export const STOCKS: Record<string, { symbol: string; feed: Address }> = {
 
 export const stockOf = (token: string) => STOCKS[token.toLowerCase()];
 
+/** Opening polls, asked the week of 2026-12-11. Tallies start at zero and are counted by the contract. */
+const OPENING_POLLS: Record<string, { question: string; options: string[] }> = {
+  TSLAc: { question: "SpaceX merger talks ended. Good or bad for Tesla holders?", options: ["Good", "Bad", "Too early to say"] },
+  NVDAc: { question: "After the late 10-Q and export questions, what is your move on NVIDIA?", options: ["Hold", "Add", "Trim"] },
+  AAPLc: { question: "Apple held up while tech slid this month. What is your move?", options: ["Hold", "Add", "Trim"] },
+};
+export const POLL_DAYS = 7;
+
 /** The three clubs the deploy script opens, in club id order: STOCKS order, same minimum, one opening perk each. */
 export const OPENING = Object.entries(STOCKS).map(([token, { symbol }], id) => ({
   id,
@@ -35,10 +43,13 @@ export const OPENING = Object.entries(STOCKS).map(([token, { symbol }], id) => (
   name: `${symbol} Holders Club`,
   minShares: 1_000_000n, // 0.01 share
   perk: { title: `Seat at the ${symbol} holders research session`, supply: 25n },
+  poll: OPENING_POLLS[symbol],
 }));
 
 /** Contract rules, as written in HolderClub.sol. */
-export const RULES = { seasonSeconds: 60, rootTtlSeconds: 120, notesPerDay: 3, maxNoteBytes: 500 } as const;
+export const RULES = { seasonSeconds: 60, rootTtlSeconds: 120, notesPerDay: 3, maxNoteBytes: 500, maxQuestionBytes: 140, maxOptionBytes: 40 } as const;
+
+export const SENTIMENT_NOTE = "Holder sentiment from club members. It is not a shareholder vote and carries no company right.";
 
 export const basescan = (kind: "address" | "tx", value: string) => `https://basescan.org/${kind}/${value}`;
 

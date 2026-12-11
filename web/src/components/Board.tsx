@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { CheckCircle, CircleDashed, CircleNotch, PushPin } from "@phosphor-icons/react";
+import { PushPin } from "@phosphor-icons/react";
 import { keccak256, toBytes } from "viem";
 import { usePublicClient, useReadContract } from "wagmi";
 import { clubAbi } from "@/lib/abi";
@@ -10,6 +10,7 @@ import { isSpent, seatedIdentity } from "@/lib/action";
 import { relay } from "@/lib/relay";
 import { prove } from "@/lib/zk";
 import { Note } from "./Note";
+import { Steps } from "./Steps";
 import { useSeat } from "./useSeat";
 
 const STEPS = [
@@ -31,7 +32,7 @@ export function Board({ clubId, initial }: { clubId: number; initial: { n: numbe
   const [error, setError] = useState("");
   const [sent, setSent] = useState("");
   const seated = seat >= 0;
-  const busy = step >= 0 && step < 3;
+  const busy = step >= 0 && step < STEPS.length - 1;
   const bytes = toBytes(text).length;
 
   async function post(e: React.FormEvent) {
@@ -86,16 +87,7 @@ export function Board({ clubId, initial }: { clubId: number; initial: { n: numbe
             <Link className="btn brass" href={`/club/${clubId}`}>Take a seat</Link>
           )}
         </div>
-        {step >= 0 && (
-          <ol className="steps" aria-live="polite">
-            {STEPS.map((label, i) => (
-              <li key={label} data-state={i < step || step === 3 ? "done" : i === step ? "now" : "next"}>
-                {i < step || step === 3 ? <CheckCircle size={18} weight="fill" aria-hidden /> : i === step ? <CircleNotch size={18} className="spin" aria-hidden /> : <CircleDashed size={18} aria-hidden />}
-                {label}
-              </li>
-            ))}
-          </ol>
-        )}
+        <Steps labels={STEPS} step={step} />
         {error && <p className="err" role="alert">{error}</p>}
         {sent && (
           <p className="ok">

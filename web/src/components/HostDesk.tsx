@@ -8,6 +8,7 @@ import { basescan, HOLDERCLUB, OPENING, SHARE_DECIMALS, stockOf } from "@/lib/ch
 import { shares } from "@/lib/format";
 import { useClubs } from "@/lib/hooks";
 import { useClubWrite } from "@/lib/write";
+import { PollForm } from "./PollForm";
 import { WalletPicker } from "./WalletPicker";
 
 export function HostDesk() {
@@ -25,6 +26,7 @@ export function HostDesk() {
           <li><b>Open a club or use yours</b> <span>One stock, one minimum, one name. Your wallet is its host.</span></li>
           <li><b>Post a perk with a number of seats</b> <span>Each member can claim it once.</span></li>
           <li><b>Admit tickets at the desk</b> <span>Paste the code, press Admit. It passes once.</span></li>
+          <li><b>Ask your holders</b> <span>Open a poll and read what proven holders think, one vote each.</span></li>
         </ol>
         <div className="stack">
           {!HOLDERCLUB && (
@@ -56,6 +58,8 @@ export function HostDesk() {
                 ))}
               </ul>
               <PostPerk clubId={c.id} onDone={() => void perks.refetch()} />
+              <PollForm clubId={c.id} as="host" onDone={() => {}} />
+              <Link className="more" href={`/club/${c.id}/polls`}>See the poll results</Link>
               <Link className="more" href="/ticket">Admit tickets at the desk</Link>
             </article>
           ))}

@@ -12,6 +12,7 @@ const LEDGER = [
   ["Join", "Your wallet, once", "This wallet holds at least the minimum, and registers a random key."],
   ["Take the seat", "Relayer", `After ${RULES.seasonSeconds} seconds the key joins the club's group.`],
   ["Pin a note", "Relayer", "A current member wrote this."],
+  ["Vote in a poll", "Relayer", "A current member picked this answer. One vote per member."],
   ["Claim a perk", "Relayer", "A current member took one seat and holds this ticket."],
   ["Admit a ticket", "Club host", "This ticket is used."],
   ["Sell the shares", "Anyone can evict", "That seat leaves the group before the next action."],
@@ -30,6 +31,7 @@ export default async function HowItWorks() {
     ["Old member lists stay valid for", `${RULES.rootTtlSeconds} seconds`],
     ["Notes per member per day", String(RULES.notesPerDay)],
     ["Claims per member per perk", "1"],
+    ["Votes per member per poll", "1"],
   ];
   return (
     <main className="room">

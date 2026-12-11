@@ -18,7 +18,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ hash: await send("activate", [clubId, getAddress(body.wallet)]) });
     }
 
-    if (body.kind !== "post" && body.kind !== "claim") throw new Error("Unknown action");
+    if (!["post", "claim", "vote", "propose"].includes(body.kind)) throw new Error("Unknown action");
     const p = body.proof;
     const proof = {
       merkleTreeDepth: BigInt(p.merkleTreeDepth),
@@ -30,8 +30,13 @@ export async function POST(req: Request) {
     };
 
     let clubId: bigint;
-    if (body.kind === "post") {
+    if (body.kind === "post" || body.kind === "propose") {
       clubId = BigInt(body.clubId);
+    } else if (body.kind === "vote") {
+      const polls = await pub.readContract({ address: HOLDERCLUB, abi: clubAbi, functionName: "polls" });
+      const poll = polls[Number(body.pollId)];
+      if (!poll) throw new Error("NoSuchPoll");
+      clubId = poll.clubId;
     } else {
       const perks = await pub.readContract({ address: HOLDERCLUB, abi: clubAbi, functionName: "perks" });
       const perk = perks[Number(body.perkId)];
@@ -51,6 +56,13 @@ export async function POST(req: Request) {
 
     if (body.kind === "post") {
       return NextResponse.json({ hash: await send("post", [clubId, BigInt(body.slot), String(body.text), proof]) });
+    }
+    if (body.kind === "vote") {
+      return NextResponse.json({ hash: await send("vote", [BigInt(body.pollId), BigInt(body.option), proof]) });
+    }
+    if (body.kind === "propose") {
+      const options = (body.options as unknown[]).map(String);
+      return NextResponse.json({ hash: await send("proposePoll", [clubId, String(body.question), options, BigInt(body.closesAt), proof]) });
     }
     if (!isHex(body.ticket)) throw new Error("Bad ticket");
     return NextResponse.json({ hash: await send("claim", [BigInt(body.perkId), body.ticket, proof]) });

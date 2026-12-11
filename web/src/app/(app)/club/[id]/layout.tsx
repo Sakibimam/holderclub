@@ -18,7 +18,7 @@ export default async function ClubLayout({ children, params }: { children: React
       <header className="club-head">
         <h1 className="nameplate big">{club.name}</h1>
         <dl className="stats">
-          {o ? (
+          {o && o.members > 0 ? (
             <>
               <div><dt>Members</dt><dd>{o.members}</dd></div>
               <div><dt>Shares held together</dt><dd>{shares(o.shares)}</dd></div>
