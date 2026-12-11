@@ -37,7 +37,7 @@ Any wallet can open a club for any B20 asset token with `createClub(token, minSh
 
 ## Evidence
 
-Contract tests run on a fork of Base mainnet (block 68777073) with the real B20 tokens, the deployed Semaphore
+Contract tests run on a fork of Base mainnet (block 68868433) with the real B20 tokens, the deployed Semaphore
 contract and real proofs:
 
 ```

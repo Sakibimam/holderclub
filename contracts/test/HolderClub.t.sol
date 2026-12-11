@@ -20,6 +20,7 @@ contract HolderClubForkTest is Test {
     address constant TSLA_POOL = 0x7A33000372f3F028f074182CCb9d16cBEEfBF920;
     address constant AAPL_POOL = 0xF5FCB9CDAFcE67d50AfEf298F88E709d2B946BA6;
     uint256 constant MIN = 1e6; // 0.01 share, 8 decimals
+    uint256 constant FORK_BLOCK = 68868433;
 
     HolderClub hc;
     uint256 club;
@@ -29,7 +30,8 @@ contract HolderClubForkTest is Test {
     address relayer = makeAddr("holderclub.relayer");
 
     function setUp() public {
-        vm.createSelectFork(vm.envOr("BASE_RPC_URL", string("https://mainnet.base.org")));
+        // A pinned block makes every run identical and lets Foundry serve repeat runs from its fork cache.
+        vm.createSelectFork(vm.envOr("BASE_RPC_URL", string("https://mainnet.base.org")), FORK_BLOCK);
         hc = new HolderClub(SEMAPHORE);
         vm.prank(host);
         club = hc.createClub(address(TSLA), MIN, "TSLAc holders");

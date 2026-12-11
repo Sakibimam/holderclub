@@ -62,9 +62,12 @@ const postProof = async (text: string) => {
 
 before(async () => {
   procs.push(spawn(process.env.ANVIL ?? "anvil", [
-    "--fork-url", process.env.BASE_RPC_URL ?? "https://mainnet.base.org", "--hardfork", "base:Denim", "--block-time", "1", "--port", String(ANVIL_PORT), "--silent",
+    "--fork-url", process.env.BASE_RPC_URL ?? "https://mainnet.base.org", "--fork-block-number", "68868433", "--hardfork", "base:Denim", "--timeout", "10000", "--retries", "10", "--block-time", "1", "--port", String(ANVIL_PORT), "--silent",
   ], { stdio: "inherit" }));
+  const t0 = Date.now();
+  const step = (s: string) => console.error(`setup ${((Date.now() - t0) / 1000).toFixed(1)}s ${s}`);
   await until(() => pub.getBlockNumber());
+  step("fork up");
   assert.equal(procs[0].exitCode, null, "anvil did not start");
   for (const a of [relayer.address, member.address, TSLA_POOL]) await anvil.setBalance({ address: a, value: parseEther("1") });
 
@@ -73,19 +76,22 @@ before(async () => {
   });
   club = /NEXT_PUBLIC_HOLDERCLUB_ADDRESS=(0x[0-9a-fA-F]{40})/.exec(out)![1] as Address;
 
+  step("deployed");
   await anvil.impersonateAccount({ address: TSLA_POOL });
   const pool = createWalletClient({ account: TSLA_POOL, chain: base, transport: http(RPC) });
   await pub.waitForTransactionReceipt({ hash: await pool.writeContract({ address: TSLA, abi: erc20, functionName: "transfer", args: [member.address, 2_000_000n] }) });
 
+  step("member funded");
   procs.push(spawn("node_modules/.bin/next", ["dev", "-p", String(APP_PORT)], {
     cwd, stdio: "ignore", detached: true,
     env: { ...process.env, NEXT_PUBLIC_HOLDERCLUB_ADDRESS: club, NEXT_PUBLIC_RPC_URL: RPC, NEXT_PUBLIC_BUILDER_CODE: CODE, RELAYER_PRIVATE_KEY: relayerKey },
   }));
   await until(() => fetch(APP));
-}, { timeout: 180_000 });
+  step("app up");
+}, { timeout: 600_000 });
 
 after(() => {
-  procs[0]?.kill();
+  procs[0]?.kill("SIGINT"); // lets anvil write its fork cache, so the next run reads the pinned block locally
   if (procs[1]?.pid) process.kill(-procs[1].pid); // next dev forks a server process; stop the group
 });
 
