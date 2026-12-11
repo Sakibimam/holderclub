@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Header />
             {children}
             <footer>
-              Membership grants club benefits. It carries no voting, ownership or company rights. Not available to persons in the United States.
+              Membership grants club benefits, not voting rights. For eligible persons outside the United States.
             </footer>
           </div>
         </Providers>

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "deploy": "node --env-file=../.env scripts/deploy.mts",
     "start": "next start",
     "test": "node --test --test-force-exit --test-concurrency=1 test/*.test.mts"
   },
