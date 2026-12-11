@@ -21,7 +21,7 @@ export default async function PollsPage({ params }: { params: Promise<{ id: stri
       <Closed id={club.id} title="What holders think">
         <article className="stub">
           <h3>{poll.question}</h3>
-          <p>{poll.options.join(" / ")}</p>
+          <ul className="choices">{poll.options.map((x) => <li key={x}>{x}</li>)}</ul>
           <p>The opening poll of the {club.symbol} club, open for {POLL_DAYS} days from the moment the doors open.</p>
         </article>
         <p>Every vote comes with a zero knowledge proof of a seat. One per member, counted on Base. {SENTIMENT_NOTE}</p>
