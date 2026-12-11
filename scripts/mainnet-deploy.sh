@@ -16,5 +16,6 @@ echo "NEXT_PUBLIC_HOLDERCLUB_ADDRESS=$ADDRESS"
 [ -z "${REHEARSE:-}" ] || { echo "rehearsal: .env and host left unchanged"; exit 0; }
 if grep -q "^NEXT_PUBLIC_HOLDERCLUB_ADDRESS=" .env; then sed -i '' "s/^NEXT_PUBLIC_HOLDERCLUB_ADDRESS=.*/NEXT_PUBLIC_HOLDERCLUB_ADDRESS=$ADDRESS/" .env; else printf '\nNEXT_PUBLIC_HOLDERCLUB_ADDRESS=%s\n' "$ADDRESS" >> .env; fi
 cd web
-printf %s "$ADDRESS" | vercel env add NEXT_PUBLIC_HOLDERCLUB_ADDRESS production --force
-vercel deploy --prod --yes
+VERCEL=(vercel --global-config "$HOME/.vercel-profiles/kamal2")
+printf %s "$ADDRESS" | "${VERCEL[@]}" env add NEXT_PUBLIC_HOLDERCLUB_ADDRESS production --force
+"${VERCEL[@]}" deploy --prod --yes
