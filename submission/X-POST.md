@@ -1,6 +1,6 @@
 # X thread draft
 
-Post from the owner's account. Attach the Loom link to post 1. Replace APP_URL and the two transaction links first.
+Post from the owner's account. Attach the Loom link to post 1. Replace the two transaction links first.
 
 **1/**
 Holder clubs usually ask you to connect your wallet and then watch you forever.
@@ -30,4 +30,4 @@ Perks are tickets. Claim anonymously, hand the code to the host, get admitted on
 
 Open to holders outside the United States. Club benefits only, no voting or company rights.
 
-APP_URL
+https://holderclub.vercel.app

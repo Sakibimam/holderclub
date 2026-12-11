@@ -7,7 +7,7 @@ import { Plates } from "./Plates";
 
 export function Clubs() {
   const { data: clubs, error } = useClubs();
-  if (!HOLDERCLUB) return <p className="muted">Set NEXT_PUBLIC_HOLDERCLUB_ADDRESS to open the clubs.</p>;
+  if (!HOLDERCLUB) return <p className="muted">The TSLAc, NVDAc and AAPLc clubs open with the Base mainnet launch.</p>;
   if (error) return <p className="err">Could not read the clubs from Base. {error.message.split("\n")[0]}</p>;
   if (!clubs) return <p className="muted">Reading the clubs from Base…</p>;
   return (
