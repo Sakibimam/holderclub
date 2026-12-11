@@ -12,8 +12,8 @@ import { base } from "viem/chains";
 import { clubAbi } from "../src/lib/abi.ts";
 import { prove } from "../src/lib/zk.ts";
 
-const ANVIL_PORT = 18_000 + (process.pid % 1000);
-const APP_PORT = 19_000 + (process.pid % 1000);
+const ANVIL_PORT = Number(process.env.ANVIL_PORT ?? 18_000 + (process.pid % 1000));
+const APP_PORT = Number(process.env.APP_PORT ?? 19_000 + (process.pid % 1000));
 const RPC = `http://127.0.0.1:${ANVIL_PORT}`;
 const APP = `http://127.0.0.1:${APP_PORT}`;
 const TSLA: Address = "0xb2000000000000000000001e800a7f5189430cD0";
@@ -131,7 +131,24 @@ test("a perk claim stamps a ticket", { timeout: 120_000 }, async () => {
 test("requests from the United States are refused", async () => {
   const res = await relay({ kind: "post" }, { "x-vercel-ip-country": "US" });
   assert.equal(res.status, 451);
-  assert.equal((await fetch(APP, { headers: { "x-vercel-ip-country": "US" } })).status, 451);
+  for (const path of ["/", "/clubs", "/club/0", "/club/0/board", "/club/0/perks", "/club/0/members", "/club/0/note/0", "/club/0/note/0/opengraph-image", "/ticket", "/host", "/how-it-works", "/photos/knocker.webp"]) {
+    assert.equal((await fetch(APP + path, { headers: { "x-vercel-ip-country": "US" } })).status, 451, path);
+  }
+});
+
+test("every room renders what the chain holds", { timeout: 400_000 }, async () => {
+  const page = async (path: string) => {
+    const res = await fetch(APP + path);
+    assert.equal(res.status, 200, path);
+    return (await res.text()).replaceAll("<!-- -->", "");
+  };
+  const note = "Margins matter more than deliveries.";
+  assert.match(await page("/clubs"), /Shares held together/);
+  assert.ok((await page("/club/0")).includes(note), "overview shows the latest note");
+  assert.ok((await page("/club/0/board")).includes(note), "board is readable without a wallet");
+  assert.ok((await page("/club/0/note/0")).includes("A TSLAc holder wrote"));
+  assert.match(await page("/club/0/perks"), /The perks desk/);
+  assert.match(await page("/club/0/members"), /1 seat/);
 });
 
 test("selling the shares closes the seat before the next action", { timeout: 120_000 }, async () => {

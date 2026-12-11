@@ -27,5 +27,20 @@ export const STOCKS: Record<string, { symbol: string; feed: Address }> = {
 
 export const stockOf = (token: string) => STOCKS[token.toLowerCase()];
 
+/** The three clubs the deploy script opens, in club id order: STOCKS order, same minimum, one opening perk each. */
+export const OPENING = Object.entries(STOCKS).map(([token, { symbol }], id) => ({
+  id,
+  token: token as Address,
+  symbol,
+  name: `${symbol} Holders Club`,
+  minShares: 1_000_000n, // 0.01 share
+  perk: { title: `Seat at the ${symbol} holders research session`, supply: 25n },
+}));
+
+/** Contract rules, as written in HolderClub.sol. */
+export const RULES = { seasonSeconds: 60, rootTtlSeconds: 120, notesPerDay: 3, maxNoteBytes: 500 } as const;
+
+export const basescan = (kind: "address" | "tx", value: string) => `https://basescan.org/${kind}/${value}`;
+
 /** B20 stock tokens use 8 decimals; balanceOfUI is that raw balance scaled to underlying shares. */
 export const SHARE_DECIMALS = 8;

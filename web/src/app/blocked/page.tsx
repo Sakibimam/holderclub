@@ -1,10 +1,13 @@
-export const metadata = { title: "Holder Club · outside the United States only" };
+import { DoorOpen } from "@phosphor-icons/react/ssr";
+
+export const metadata = { title: "Outside the United States only" };
 
 export default function Blocked() {
   return (
-    <main className="desk">
-      <h1>Outside the United States only</h1>
-      <p>Coinbase tokenized stocks are for eligible persons outside the United States, and so are these clubs.</p>
+    <main className="room solo">
+      <p className="wordmark"><DoorOpen size={24} weight="fill" aria-hidden /> Holder Club</p>
+      <h1 className="room-title">Outside the United States only</h1>
+      <p className="lede">Coinbase tokenized stocks are for eligible persons outside the United States, and so are these clubs.</p>
     </main>
   );
 }

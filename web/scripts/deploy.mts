@@ -6,10 +6,7 @@ import { createPublicClient, createWalletClient, formatEther, http, type Hex } f
 import { privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
 import { clubAbi } from "../src/lib/abi.ts";
-import { DATA_SUFFIX, SEMAPHORE, STOCKS } from "../src/lib/chain.ts";
-
-const MIN_SHARES = 1_000_000n; // 0.01 share
-const SEATS = 25n;
+import { DATA_SUFFIX, OPENING, SEMAPHORE } from "../src/lib/chain.ts";
 
 const artifact = JSON.parse(readFileSync(new URL("../../contracts/out/HolderClub.sol/HolderClub.json", import.meta.url), "utf8"));
 const account = privateKeyToAccount(process.env.DEPLOYER_PRIVATE_KEY as Hex);
@@ -30,14 +27,12 @@ const deployed = await mined(
 const address = deployed.contractAddress!;
 console.log("NEXT_PUBLIC_HOLDERCLUB_ADDRESS=" + address);
 
-let clubId = 0n;
-for (const [token, { symbol }] of Object.entries(STOCKS)) {
+for (const club of OPENING) {
   await mined(await wallet.writeContract({
-    address, abi: clubAbi, functionName: "createClub", args: [token as Hex, MIN_SHARES, `${symbol} Holders Club`], dataSuffix: DATA_SUFFIX,
+    address, abi: clubAbi, functionName: "createClub", args: [club.token, club.minShares, club.name], dataSuffix: DATA_SUFFIX,
   }));
   await mined(await wallet.writeContract({
-    address, abi: clubAbi, functionName: "addPerk", args: [clubId, SEATS, `Seat at the ${symbol} holders research session`], dataSuffix: DATA_SUFFIX,
+    address, abi: clubAbi, functionName: "addPerk", args: [BigInt(club.id), club.perk.supply, club.perk.title], dataSuffix: DATA_SUFFIX,
   }));
-  console.log("club", clubId, symbol);
-  clubId++;
+  console.log("club", club.id, club.symbol);
 }

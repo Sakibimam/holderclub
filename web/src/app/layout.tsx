@@ -1,32 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
-import { Header } from "@/components/Header";
+import { Cardo, Hanken_Grotesk } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", style: ["normal", "italic"] });
-const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans" });
-const mono = IBM_Plex_Mono({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-mono" });
+const display = Cardo({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-display" });
+const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Holder Club · private clubs for tokenized stock holders on Base",
-  description: "Prove you hold TSLAc, NVDAc or AAPLc once, then post and claim perks as one anonymous member, with zero knowledge proofs on Base.",
+  metadataBase: new URL("https://holderclub.vercel.app"),
+  title: { default: "Holder Club. Private clubs for tokenized stock holders on Base", template: "%s · Holder Club" },
+  description: "Show your TSLAc, NVDAc or AAPLc shares at the door once. Then post and claim perks as one of the members, with no wallet attached.",
+  openGraph: { siteName: "Holder Club", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#0f2a22" };
+export const viewport: Viewport = { themeColor: "#0f3527" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
-        <Providers>
-          <div className="shell">
-            <Header />
-            {children}
-            <footer>
-              Membership grants club benefits, not voting rights. For eligible persons outside the United States.
-            </footer>
-          </div>
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

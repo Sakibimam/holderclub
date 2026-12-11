@@ -54,7 +54,7 @@ export function Membership({ clubId, club, symbol, wallet, commitments, onIdenti
     setBusy("");
   }
 
-  const activate = () => run("The relayer is seating you…", () => relay({ kind: "activate", clubId, wallet }));
+  const activate = () => run("The relayer is seating you", () => relay({ kind: "activate", clubId, wallet }));
 
   // The seasoning minute ends and the relayer seats the member, with nothing else to sign.
   useEffect(() => {
@@ -64,22 +64,22 @@ export function Membership({ clubId, club, symbol, wallet, commitments, onIdenti
   });
 
   const join = () =>
-    run("Confirm in your wallet…", async () => {
+    run("Confirm in your wallet", async () => {
       const identity = identityFor(clubId, wallet!);
       await switchChainAsync({ chainId: base.id });
       const hash = await writeContractAsync({
         address: HOLDERCLUB!, abi: clubAbi, functionName: "join", args: [BigInt(clubId), identity.commitment], dataSuffix: DATA_SUFFIX, chainId: base.id,
       });
-      setBusy("Waiting for Base…");
+      setBusy("Waiting for Base");
       const receipt = await client.waitForTransactionReceipt({ hash });
       if (receipt.status !== "success") throw new Error("The join transaction reverted");
     });
 
   let body;
   if (!wallet) {
-    body = <p>Connect the wallet that holds {symbol} to get a seat. Already seated in this browser? Just write on the board.</p>;
+    body = <p>Connect the wallet that holds {symbol} to get a seat. It signs once, then you disconnect it.</p>;
   } else if (balance.data === undefined || !member.data) {
-    body = <p className="muted">Reading your shares…</p>;
+    body = <p className="soft">Reading your shares from the token</p>;
   } else if (leaf > 0n) {
     const identity = identityFor(clubId, wallet);
     body = commitments.includes(identity.commitment) && identity.commitment === bound ? (
@@ -91,7 +91,7 @@ export function Membership({ clubId, club, symbol, wallet, commitments, onIdenti
         </details>
       </>
     ) : (
-      <Restore value={backup} onChange={setBackup} onSave={() => run("Restoring…", async () => restoreIdentity(clubId, wallet, backup))} />
+      <Restore value={backup} onChange={setBackup} onSave={() => run("Restoring", async () => restoreIdentity(clubId, wallet, backup))} />
     );
   } else if (balance.data < club.minShares) {
     body = <p>This wallet holds {shares(balance.data)} {symbol} shares. The door asks for {shares(club.minShares)}.</p>;
@@ -109,20 +109,20 @@ export function Membership({ clubId, club, symbol, wallet, commitments, onIdenti
       <>
         <p>This wallet holds <b>{shares(balance.data)}</b> {symbol} shares. One transaction hands the club an anonymous key.</p>
         {bound !== 0n && bound !== identityFor(clubId, wallet).commitment ? (
-          <Restore value={backup} onChange={setBackup} onSave={() => run("Restoring…", async () => restoreIdentity(clubId, wallet, backup))} />
+          <Restore value={backup} onChange={setBackup} onSave={() => run("Restoring", async () => restoreIdentity(clubId, wallet, backup))} />
         ) : (
-          <button className="btn brass" disabled={!!busy} onClick={join}>Join the club</button>
+          <button className="btn brass wide" disabled={!!busy} onClick={join}>Join the club</button>
         )}
       </>
     );
   }
 
   return (
-    <section className="card">
+    <section className="panel">
       <h3>Your seat</h3>
       {body}
-      {busy && <p className="muted">{busy}</p>}
-      {error && <p className="err">{error}</p>}
+      {busy && <p className="soft" role="status">{busy}</p>}
+      {error && <p className="err" role="alert">{error}</p>}
     </section>
   );
 }
@@ -131,7 +131,7 @@ function Restore({ value, onChange, onSave }: { value: string; onChange: (v: str
   return (
     <>
       <p>This wallet has a seat under a key from another browser. Paste your backup key.</p>
-      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="Backup key" />
+      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="Backup key" aria-label="Backup key" />
       <button className="btn" onClick={onSave}>Restore my seat</button>
     </>
   );
