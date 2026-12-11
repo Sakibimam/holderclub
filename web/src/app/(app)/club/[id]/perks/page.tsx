@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Closed } from "@/components/Closed";
+import { RoomFloor } from "@/components/RoomFloor";
 import { Perks } from "@/components/Perks";
 import { OPENING } from "@/lib/chain";
 import { getClub } from "@/lib/read";
@@ -19,7 +20,7 @@ export default async function PerksPage({ params }: { params: Promise<{ id: stri
   if (!club.open) {
     const perk = OPENING[club.id].perk;
     return (
-      <Closed id={club.id} title="The perks desk">
+      <Closed id={club.id} title="The perks desk" room="perks">
         <article className="stub">
           <h3>{perk.title}</h3>
           <p>{String(perk.supply)} seats, one claim per member. The opening perk of the {club.symbol} club.</p>
@@ -28,5 +29,9 @@ export default async function PerksPage({ params }: { params: Promise<{ id: stri
       </Closed>
     );
   }
-  return <Perks clubId={club.id} host={club.open.host} />;
+  return (
+    <RoomFloor club={club} room="perks">
+      <Perks clubId={club.id} host={club.open.host} />
+    </RoomFloor>
+  );
 }

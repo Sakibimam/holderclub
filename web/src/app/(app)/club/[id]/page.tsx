@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Disconnected } from "@/components/Disconnected";
 import { DoorCheck } from "@/components/DoorCheck";
 import { GetIn } from "@/components/GetIn";
 import { Note } from "@/components/Note";
+import { OpeningPoll } from "@/components/OpeningPoll";
 import { PollCard } from "@/components/PollCard";
 import { SeatPanel } from "@/components/SeatPanel";
-import { OPENING, POLL_DAYS, RULES, SENTIMENT_NOTE } from "@/lib/chain";
+import { OPENING, RULES, SENTIMENT_NOTE } from "@/lib/chain";
 import { getClub, getStocks } from "@/lib/read";
 
 export const revalidate = 15;
@@ -27,13 +29,7 @@ export default async function Overview({ params }: { params: Promise<{ id: strin
     <div className="floor main-first">
       <div className="stack">
         <h2>What the holders think</h2>
-        {opening && (
-          <article className="poll">
-            <h3><Link href={`/club/${club.id}/polls`}>{opening.poll.question}</Link></h3>
-            <ul className="choices">{opening.poll.options.map((x) => <li key={x}>{x}</li>)}</ul>
-            <p className="poll-meta">Opening poll. {POLL_DAYS} days of voting from the moment the doors open, one anonymous vote per member.</p>
-          </article>
-        )}
+        {opening && <OpeningPoll clubId={club.id} />}
         {o && (o.polls.length === 0
           ? <p className="empty-state">No poll yet. <Link href={`/club/${club.id}/polls`}>Ask the first question.</Link></p>
           : <PollCard poll={o.polls[0]} members={o.members} />)}
@@ -68,7 +64,9 @@ export default async function Overview({ params }: { params: Promise<{ id: strin
       </div>
       <aside>
         {o ? <SeatPanel clubId={club.id} /> : <DoorCheck />}
-        <GetIn symbol={club.symbol} minShares={club.minShares} price={stock.price} open={!!o} />
+        <Disconnected>
+          <GetIn symbol={club.symbol} minShares={club.minShares} price={stock.price} open={!!o} />
+        </Disconnected>
       </aside>
     </div>
   );

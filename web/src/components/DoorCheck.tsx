@@ -3,14 +3,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle, LockKey } from "@phosphor-icons/react";
 import { isAddress } from "viem";
-import { useAccount, useReadContracts } from "wagmi";
+import { useReadContracts } from "wagmi";
 import { shareAbi } from "@/lib/abi";
 import { OPENING } from "@/lib/chain";
 import { shares, short } from "@/lib/format";
+import { useWallet } from "./useWallet";
 
 /** Reads balanceOfUI for one address against each door minimum. Read only: nothing is signed or stored. */
 export function DoorCheck() {
-  const { address } = useAccount();
+  const address = useWallet();
   const [typed, setTyped] = useState("");
   const [asked, setAsked] = useState<`0x${string}`>();
   const [invalid, setInvalid] = useState(false);

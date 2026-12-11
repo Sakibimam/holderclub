@@ -6,10 +6,11 @@ import { Door } from "@/components/Door";
 import { DoorCheck } from "@/components/DoorCheck";
 import { Foot } from "@/components/Foot";
 import { Note } from "@/components/Note";
+import { OpeningPoll } from "@/components/OpeningPoll";
 import { PollBars } from "@/components/PollBars";
 import { Story } from "@/components/Story";
 import { basescan, HOLDERCLUB, OPENING, RULES, SEMAPHORE, SENTIMENT_NOTE } from "@/lib/chain";
-import { type Poll, turnout } from "@/lib/poll";
+import { turnout } from "@/lib/poll";
 import { shares, usd, wholeShares, when } from "@/lib/format";
 import { getClubs, getStocks, valueOf } from "@/lib/read";
 
@@ -70,13 +71,14 @@ export default async function Landing() {
             <p className="band-lede">One vote per proven holder, counted on Base, with no wallet next to any answer. {SENTIMENT_NOTE}</p>
             <div className="poll-wall">
               {clubs.slice(0, 3).map((c) => {
-                const poll: Poll = c.open?.polls[0] ?? { id: -1, clubId: c.id, ...OPENING[c.id].poll, votes: OPENING[c.id].poll.options.map(() => 0), voted: 0, closesAt: 0 };
+                const poll = c.open?.polls[0];
+                if (!c.open || !poll) return <OpeningPoll key={c.id} clubId={c.id} nameplate />;
                 return (
                   <article key={c.id} className="poll">
                     <span className="nameplate">{c.symbol}</span>
-                    <h3><Link href={poll.id < 0 ? `/club/${c.id}/polls` : `/club/${c.id}/poll/${poll.id}`}>{poll.question}</Link></h3>
-                    {c.open ? <PollBars poll={poll} /> : <ul className="choices">{poll.options.map((x) => <li key={x}>{x}</li>)}</ul>}
-                    <p className="poll-meta"><span>{c.open ? turnout(poll, c.open.members) : "Voting opens with the club"}</span></p>
+                    <h3><Link href={`/club/${c.id}/poll/${poll.id}`}>{poll.question}</Link></h3>
+                    <PollBars poll={poll} />
+                    <p className="poll-meta"><span>{turnout(poll, c.open.members)}</span></p>
                   </article>
                 );
               })}

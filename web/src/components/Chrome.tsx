@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpenText, DoorOpen, Key, Ticket, UsersThree } from "@phosphor-icons/react";
-import { useAccount, useBlockNumber, useDisconnect } from "wagmi";
+import { useBlockNumber, useDisconnect } from "wagmi";
 import { base } from "wagmi/chains";
 import { short } from "@/lib/format";
 import { WalletPicker } from "./WalletPicker";
+import { useWallet } from "./useWallet";
 
 const ROOMS = [
   { href: "/clubs", label: "Clubs", match: /^\/club/, Icon: UsersThree },
@@ -46,7 +47,7 @@ function Chain() {
 }
 
 function Wallet() {
-  const { address } = useAccount();
+  const address = useWallet();
   const { disconnect } = useDisconnect();
   if (!address) return <WalletPicker className="btn quiet" />;
   return (

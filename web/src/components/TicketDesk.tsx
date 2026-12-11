@@ -2,19 +2,20 @@
 import Link from "next/link";
 import { useState } from "react";
 import { isHex, keccak256 } from "viem";
-import { useAccount, useReadContract } from "wagmi";
+import { useReadContract } from "wagmi";
 import { clubAbi } from "@/lib/abi";
 import { HOLDERCLUB } from "@/lib/chain";
 import { useClubs } from "@/lib/hooks";
 import { useClubWrite } from "@/lib/write";
 import { WalletPicker } from "./WalletPicker";
+import { useWallet } from "./useWallet";
 
 export function TicketDesk() {
   const [code, setCode] = useState("");
   const secret = code.trim();
   const valid = isHex(secret) && secret.length === 66;
   const ticket = valid ? keccak256(secret) : undefined;
-  const { address } = useAccount();
+  const address = useWallet();
   const { data: clubs } = useClubs();
   const read = { address: HOLDERCLUB, abi: clubAbi, args: ticket ? ([ticket] as const) : undefined, query: { enabled: !!ticket && !!HOLDERCLUB } } as const;
   const perkOf = useReadContract({ ...read, functionName: "ticketPerk" });

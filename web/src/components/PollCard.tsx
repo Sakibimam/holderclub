@@ -54,7 +54,7 @@ export function PollCard({ poll, members, onVoted }: { poll: Poll; members: numb
       <PollBars poll={poll} />
       <p className="poll-meta">
         <span>{turnout(poll, members)}</span>
-        <span suppressHydrationWarning>{open ? "Closes" : "Closed"} {when(BigInt(poll.closesAt))}</span>
+        <span suppressHydrationWarning>{open ? "Closes" : "Closed"} {when(BigInt(poll.closesAt))}, one vote per member</span>
         <CopyLink path={href} />
       </p>
       {open && seat >= 0 && step !== 3 && (

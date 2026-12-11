@@ -27,11 +27,11 @@ export const STOCKS: Record<string, { symbol: string; feed: Address }> = {
 
 export const stockOf = (token: string) => STOCKS[token.toLowerCase()];
 
-/** Opening polls, asked the week of 2026-12-11. Tallies start at zero and are counted by the contract. */
+/** Opening polls. They ask and assert nothing; tallies start at zero and are counted by the contract. */
 const OPENING_POLLS: Record<string, { question: string; options: string[] }> = {
-  TSLAc: { question: "SpaceX merger talks ended. Good or bad for Tesla holders?", options: ["Good", "Bad", "Too early to say"] },
-  NVDAc: { question: "After the late 10-Q and export questions, what is your move on NVIDIA?", options: ["Hold", "Add", "Trim"] },
-  AAPLc: { question: "Apple held up while tech slid this month. What is your move?", options: ["Hold", "Add", "Trim"] },
+  TSLAc: { question: "Adding, holding or trimming this month?", options: ["Adding", "Holding", "Trimming"] },
+  NVDAc: { question: "Holding through the next earnings report?", options: ["Yes", "No", "Undecided"] },
+  AAPLc: { question: "Is Apple your largest tokenized position?", options: ["Yes", "No"] },
 };
 export const POLL_DAYS = 7;
 

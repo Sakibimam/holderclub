@@ -1,41 +1,64 @@
-# Holder Club: private clubs for tokenized stock holders on Base
+# Holder Club: what proven stock holders think, without knowing who they are
 
 **Live app:** https://holderclub.vercel.app
 
-Prove once that you hold TSLAc, NVDAc or AAPLc. After that you post, and claim perks, as **one of the members**.
-No wallet is attached to anything you do inside the club.
+Private clubs for holders of tokenized stocks on Base. A wallet shows its TSLAc, NVDAc or AAPLc balance at the door
+once. After that its owner votes in polls, pins notes and claims perks as **one of the members**, with a zero
+knowledge proof and no wallet attached.
 
-## What happens
+The result is a number nothing else produces: holder sentiment where every voter provably holds the stock, votes
+once, and stays unnamed.
+
+## What a holder does
 
 | Step | Who sends the transaction | What Base learns |
 | - | - | - |
-| Join | Your wallet | This wallet holds at least the club minimum, and registers an anonymous Semaphore commitment |
-| Activate (60 seconds later) | Relayer | The commitment enters the club's Semaphore group |
+| Join | Your wallet, once | This wallet holds at least the club minimum, and registers a random Semaphore commitment |
+| Take the seat (60 seconds later) | Relayer | The commitment enters the club's Semaphore group |
+| Vote in a poll | Relayer | A current member picked this answer |
 | Pin a note | Relayer | A current member wrote this |
 | Claim a perk | Relayer | A current member took one seat and holds this ticket |
-| Redeem a ticket | Club host | This ticket is used |
-| Sell your shares | Anyone can evict | The seat leaves the group before the next relayed action |
+| Admit a ticket | Club host | This ticket is used |
+| Sell the shares | Anyone can evict | That seat leaves the group before the next relayed action |
 
-Membership grants club benefits, not voting rights. The app and its relay API geofence the United States.
+Polls are holder sentiment. They are not a shareholder vote and carry no company right. Membership grants club
+benefits only. The app and its relay API geofence the United States.
+
+## Rooms
+
+| Route | What happens there |
+| - | - |
+| `/` | The doors, each club's open poll, how the wallet leaves and the proof stays, and a read only door check by address |
+| `/clubs` | Every club with members, shares held, value at the Chainlink NAV, the door minimum and the latest poll |
+| `/club/[id]` | The open poll, the perks on offer, the latest notes and what it takes to get in |
+| `/club/[id]/polls` | Live tallies, "N of M members voted", one anonymous vote per member |
+| `/club/[id]/poll/[n]` | One poll with its own share card stating the result |
+| `/club/[id]/board` | Notes anyone can read and only members can write |
+| `/club/[id]/note/[n]` | One note with its share card |
+| `/club/[id]/perks` | Claim a seat and keep the ticket |
+| `/club/[id]/members` | Identical nameplates, one for each seat |
+| `/host` | Open a club, post a perk, open a poll |
+| `/ticket` | Admit a ticket once |
+| `/how-it-works` | The privacy model in four drawings, with the contract facts |
 
 ## How it works
 
 - **Eligibility** is read from the token itself with `balanceOfUI`, so corporate action multipliers count. AAPLc
   carries a multiplier above 1, and a wallet whose raw balance is just under the minimum still qualifies on shares.
 - **Anonymity** comes from [Semaphore v4](https://docs.semaphore.pse.dev), deployed on Base at
-  `0xC10E5102A2Cc077BE3B9740Fc0Ad7e27Ff8E0245`. Each club owns one group. The browser builds the zero knowledge proof.
-- **Proofs are bound to their action.** The proof's message is the hash of the note or ticket and its scope names the
-  club, day and slot, or the perk. A copied proof cannot say anything else.
-- **Rate limits without identity.** Nullifiers allow three notes per member per day and one claim per perk.
+  `0xC10E5102A2Cc077BE3B9740Fc0Ad7e27Ff8E0245`. Each club owns one group. The browser builds the proof.
+- **Polls are tallied onchain.** The proof's scope names the poll and its message is the chosen option, so the
+  relayer cannot move a vote. The nullifier allows one vote per member per poll. A host opens a poll with a
+  transaction; a member proposes one with a proof, once a day.
+- **Proofs are bound to their action.** A note's proof signs the note, a claim's proof signs the ticket.
+- **Rate limits without identity.** Three notes per member per day, one claim per perk, one vote per poll.
 - **One wallet is one identity.** A wallet that leaves and returns rejoins with the same commitment, so its spent
   nullifiers stay spent.
-- **Borrowed shares do not count.** Activation happens at least 60 seconds after joining and reads the balance again.
-- **Perks are tickets.** The claimer keeps a secret, Base keeps its hash, and the host admits the secret once at
-  `/ticket`.
-- **Club pages** show the member count, the shares the club holds together and their value at the Chainlink NAV.
+- **Borrowed shares do not count.** A seat is taken at least 60 seconds after joining and reads the balance again.
+- **Perks are tickets.** The claimer keeps a secret, Base keeps its hash, and the host admits it once.
 - **Builder Code:** every transaction the app sends carries the ERC-8021 suffix from `NEXT_PUBLIC_BUILDER_CODE`.
 
-Any wallet can open a club for any B20 asset token with `createClub(token, minShares, name)` and host its own perks.
+Any wallet can open a club for a B20 asset token with `createClub(token, minShares, name)` and host it.
 
 ## Evidence
 
@@ -44,17 +67,20 @@ contract and real proofs:
 
 ```
 cd contracts && forge test      # Foundry 1.9 or later
-6 tests passed, 0 failed
+8 tests passed, 0 failed
 ```
 
-End to end tests drive the app's relay API against the same fork:
+End to end tests drive the app and its relay API against the same fork:
 
 ```
 cd web && npm test              # set ANVIL if Foundry 1.9+ is not first on PATH
 ✔ join from the wallet, then the relayer seats the member
 ✔ a note reaches the board with no member wallet attached, once per slot
 ✔ a perk claim stamps a ticket
+✔ a vote is counted once, with no member wallet attached
+✔ a member opens a poll through the relayer, once a day
 ✔ requests from the United States are refused
+✔ every room renders what the chain holds
 ✔ selling the shares closes the seat before the next action
 ```
 
@@ -67,9 +93,17 @@ cd ../web && npm install && npm run deploy                # prints NEXT_PUBLIC_H
 npm run dev
 ```
 
+The deploy script opens the TSLAc, NVDAc and AAPLc clubs, each with one perk and one poll.
+
 ## Layout
 
-- `contracts/src/HolderClub.sol`: clubs, seats, board, perks and tickets.
+- `contracts/src/HolderClub.sol`: clubs, seats, polls, board, perks and tickets.
 - `web/src/lib/zk.ts`: group reconstruction, proofs and nullifiers.
 - `web/src/app/api/relay/route.ts`: eviction sweep and relayed actions.
-- `web/src/components`: club doors, nameplate wall, board, perk tickets, ticket desk.
+- `web/src/app`: the landing page and the club rooms.
+
+## Photographs
+
+The landing page uses photographs from Wikimedia Commons: lion knocker by Slaunger (CC BY-SA 3.0), Westmount
+Public Library by Rodrigo.Argenton (CC BY-SA 4.0), theatre tickets by Steve Shook (CC BY 2.0) and a door knocker
+in Venice by Tomasz Chralowicz (CC BY-SA 4.0).

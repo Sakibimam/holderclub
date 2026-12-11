@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { parseUnits, toBytes } from "viem";
-import { useAccount, useReadContract } from "wagmi";
+import { useReadContract } from "wagmi";
 import { clubAbi } from "@/lib/abi";
 import { basescan, HOLDERCLUB, OPENING, SHARE_DECIMALS, stockOf } from "@/lib/chain";
 import { shares } from "@/lib/format";
@@ -10,9 +10,10 @@ import { useClubs } from "@/lib/hooks";
 import { useClubWrite } from "@/lib/write";
 import { PollForm } from "./PollForm";
 import { WalletPicker } from "./WalletPicker";
+import { useWallet } from "./useWallet";
 
 export function HostDesk() {
-  const { address } = useAccount();
+  const address = useWallet();
   const clubs = useClubs();
   const perks = useReadContract({ address: HOLDERCLUB, abi: clubAbi, functionName: "perks", query: { enabled: !!HOLDERCLUB, refetchInterval: 6_000 } });
   const mine = (clubs.data ?? []).map((c, id) => ({ ...c, id })).filter((c) => c.host === address);

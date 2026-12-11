@@ -175,7 +175,7 @@ test("every room renders what the chain holds", { timeout: 400_000 }, async () =
   assert.ok((await page("/club/0/note/0")).includes("A TSLAc holder wrote"));
   assert.match(await page("/club/0/perks"), /The perks desk/);
   assert.match(await page("/club/0/members"), /1 seat/);
-  const result = 'TSLAc holders, verified onchain: 100% say &quot;Bad&quot;.';
+  const result = 'TSLAc holders, verified onchain: 100% say &quot;Holding&quot;.';
   assert.ok((await page("/club/0/poll/0")).includes(result), "poll page states the result");
   assert.ok((await page("/club/0/polls")).includes("Add on the next dip?"));
   assert.ok((await page("/club/0/polls")).includes("1 of 1 member voted"));

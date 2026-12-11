@@ -13,6 +13,7 @@ export function Door({ club, stock }: { club: Club; stock: Stock }) {
   return (
     <Link href={`/club/${club.id}`} className="door">
       <span className="nameplate">{club.symbol}</span>
+      {club.name !== `${club.symbol} Holders Club` && <b className="door-name">{club.name}</b>}
       <dl>
         {o && o.members > 0 ? (
           <>

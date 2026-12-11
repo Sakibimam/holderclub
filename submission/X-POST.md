@@ -1,33 +1,33 @@
 # X thread draft
 
-Post from the owner's account. Attach the Loom link to post 1. Replace the two transaction links first.
+Post from the owner's account. Attach the Loom link to post 1. Paste the Basescan link of a real vote into post 3.
 
 **1/**
-Holder clubs usually ask you to connect your wallet and then watch you forever.
+What do people who actually hold TSLAc think this month?
 
-Holder Club asks once. Prove you hold TSLAc, NVDAc or AAPLc on Base, then speak as "one of the members".
+Holder Club answers it: one vote per proven holder on Base, and no wallet next to any answer.
 
 Demo: LOOM_URL
 @buildonbase
 
 **2/**
-Join is one transaction. The contract reads balanceOfUI on the B20 token and takes an anonymous key.
+Join is one transaction. The contract reads balanceOfUI on the B20 stock token and takes a random key.
 
 Then disconnect your wallet. You will not need it again.
 
 **3/**
-Every note and every perk claim is a Semaphore zero knowledge proof built in your browser and sent by a relayer.
+Every vote is a Semaphore zero knowledge proof built in your browser and sent by a relayer. Tallied onchain.
 
-Here is a real note on Base. Look at the sender: BASESCAN_POST_TX
+A real vote on Base. Look at the sender: BASESCAN_VOTE_TX
 
 **4/**
-Sell the shares and the seat closes. Shares borrowed for one transaction never get a seat.
+Every poll has a share card: "TSLAc holders, verified onchain", the split, and how many members voted.
 
-Three notes a day, one claim per perk, no names.
+Same proof pins anonymous notes and claims perks. Hosts admit a ticket once and never learn who holds it.
 
 **5/**
-Perks are tickets. Claim anonymously, hand the code to the host, get admitted once.
+Sell the shares and the seat closes.
 
-Open to holders outside the United States. Club benefits only, no voting or company rights.
+Holder sentiment, not a shareholder vote. Club benefits only. Open to holders outside the United States.
 
 https://holderclub.vercel.app

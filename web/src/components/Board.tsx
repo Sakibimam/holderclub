@@ -9,6 +9,7 @@ import { basescan, HOLDERCLUB, RULES } from "@/lib/chain";
 import { isSpent, seatedIdentity } from "@/lib/action";
 import { relay } from "@/lib/relay";
 import { prove } from "@/lib/zk";
+import { LockedPin } from "./LockedPin";
 import { Note } from "./Note";
 import { Steps } from "./Steps";
 import { useSeat } from "./useSeat";
@@ -96,7 +97,12 @@ export function Board({ clubId, initial }: { clubId: number; initial: { n: numbe
         )}
       </form>
       {posts.isError && notes.length === 0 && <p className="err">Base did not answer. The board reads again in a few seconds.</p>}
-      {!posts.isError && notes.length === 0 && <p className="empty-state">The cork is bare. The first note is yours to pin.</p>}
+      {!posts.isError && notes.length === 0 && (
+        <>
+          <p className="empty-state">The cork is bare. The first note is yours to pin.</p>
+          <LockedPin />
+        </>
+      )}
       <ul className="notes">{notes.slice(0, 60).map((p) => <Note key={p.n} clubId={clubId} {...p} />)}</ul>
     </section>
   );

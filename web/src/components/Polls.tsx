@@ -5,7 +5,6 @@ import { HOLDERCLUB, SENTIMENT_NOTE } from "@/lib/chain";
 import { type Poll, toPoll } from "@/lib/poll";
 import { PollCard } from "./PollCard";
 import { PollForm } from "./PollForm";
-import { SeatPanel } from "./SeatPanel";
 import { useSeat } from "./useSeat";
 
 export function Polls({ clubId, initial, members, only }: { clubId: number; initial: Poll[]; members: number; only?: number }) {
@@ -14,7 +13,7 @@ export function Polls({ clubId, initial, members, only }: { clubId: number; init
   const all = read.data ? read.data.map(toPoll).filter((p) => p.clubId === clubId).reverse() : initial;
   const polls = only === undefined ? all : all.filter((p) => p.id === only);
   const count = club ? Number(club.members) : members;
-  const list = (
+  return (
     <section className="polls">
       {only === undefined && <h2>What holders think</h2>}
       {read.isError && <p className="err">Base did not answer. The tallies read again in a few seconds.</p>}
@@ -23,12 +22,5 @@ export function Polls({ clubId, initial, members, only }: { clubId: number; init
       <p className="soft">{SENTIMENT_NOTE}</p>
       {only === undefined && seat >= 0 && <PollForm clubId={clubId} as="member" onDone={() => void read.refetch()} />}
     </section>
-  );
-  if (only !== undefined) return list;
-  return (
-    <div className="floor main-first">
-      {list}
-      <aside><SeatPanel clubId={clubId} /></aside>
-    </div>
   );
 }

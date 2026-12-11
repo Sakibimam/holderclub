@@ -1,12 +1,12 @@
 "use client";
-import { useAccount } from "wagmi";
 import { stockOf } from "@/lib/chain";
 import { Membership } from "./Membership";
 import { useSeat } from "./useSeat";
 import { WalletPicker } from "./WalletPicker";
+import { useWallet } from "./useWallet";
 
 export function SeatPanel({ clubId }: { clubId: number }) {
-  const { address } = useAccount();
+  const address = useWallet();
   const { club, commitments, seat, refresh, failed } = useSeat(clubId);
   if (failed) return <section className="panel"><h3>Your seat</h3><p className="err">Base did not answer. This panel reads again in a few seconds.</p></section>;
   if (!club || !commitments) return <section className="panel"><h3>Your seat</h3><p className="soft">Reading the club from Base</p></section>;

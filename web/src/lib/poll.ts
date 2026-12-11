@@ -21,5 +21,4 @@ export function headline(poll: Poll, symbol: string) {
   return `${symbol} holders, verified onchain: ${pct(poll, poll.votes.indexOf(top))}% say "${leaders[0]}".`;
 }
 
-export const turnout = (poll: Poll, members: number) =>
-  members === 0 && poll.voted === 0 ? "Waiting for the first member" : `${poll.voted} of ${members} ${members === 1 ? "member" : "members"} voted`;
+export const turnout = (poll: Poll, members: number) => `${poll.voted} of ${members} ${members === 1 ? "member" : "members"} voted`;
