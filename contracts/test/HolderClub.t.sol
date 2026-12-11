@@ -180,7 +180,74 @@ contract HolderClubForkTest is Test {
         hc.join(apple, 123);
     }
 
+    function test_one_vote_per_member_tallied_without_wallets() public {
+        _member(alice, "alice-secret");
+        _member(bob, "bob-secret");
+        vm.prank(alice);
+        vm.expectRevert(HolderClub.NotHost.selector);
+        hc.openPoll(club, "Hold through earnings?", _options(), uint64(block.timestamp + 1 days));
+        vm.prank(host);
+        uint256 poll = hc.openPoll(club, "Hold through earnings?", _options(), uint64(block.timestamp + 1 days));
+
+        ISemaphore.SemaphoreProof memory a = _proof("alice-secret", 0, hc.voteScope(poll), _commitments());
+        vm.expectRevert(HolderClub.WrongMessage.selector);
+        hc.vote(poll, 1, a); // a relayer cannot move the vote to another option
+        vm.prank(relayer);
+        hc.vote(poll, 0, a);
+
+        // the same identity, another option: the nullifier is already spent
+        ISemaphore.SemaphoreProof memory again = _proof("alice-secret", 1, hc.voteScope(poll), _commitments());
+        vm.expectRevert(HolderClub.NullifierSpent.selector);
+        hc.vote(poll, 1, again);
+
+        // an identity outside the club has no root the club knows
+        uint256[] memory outsiders = new uint256[](2);
+        outsiders[0] = _commitment("alice-secret");
+        outsiders[1] = _commitment("mallory-secret");
+        ISemaphore.SemaphoreProof memory m = _proof("mallory-secret", 1, hc.voteScope(poll), outsiders);
+        vm.expectRevert(ISemaphore_RootUnknown);
+        hc.vote(poll, 1, m);
+
+        hc.vote(poll, 1, _proof("bob-secret", 1, hc.voteScope(poll), _commitments()));
+        HolderClub.Poll memory result = hc.polls()[poll];
+        assertEq(result.question, "Hold through earnings?");
+        assertEq(result.votes.length, 3);
+        assertEq(result.votes[0], 1);
+        assertEq(result.votes[1], 1);
+        assertEq(result.votes[2], 0);
+    }
+
+    function test_vote_stops_at_close_and_a_member_can_propose() public {
+        _member(alice, "alice-secret");
+        _member(bob, "bob-secret");
+        uint64 closes = uint64(block.timestamp + 1 hours);
+        string[] memory options = _options();
+        uint256 message = uint256(keccak256(abi.encode("Add or trim here?", options, closes)));
+        ISemaphore.SemaphoreProof memory p =
+            _proof("alice-secret", message, hc.proposalScope(club, block.timestamp / 1 days), _commitments());
+        vm.expectRevert(HolderClub.WrongMessage.selector);
+        hc.proposePoll(club, "A different question", options, closes, p);
+        vm.prank(relayer);
+        uint256 poll = hc.proposePoll(club, "Add or trim here?", options, closes, p);
+        assertEq(hc.polls()[poll].clubId, club);
+
+        ISemaphore.SemaphoreProof memory late = _proof("bob-secret", 2, hc.voteScope(poll), _commitments());
+        vm.warp(closes);
+        vm.expectRevert(HolderClub.PollClosed.selector);
+        hc.vote(poll, 2, late);
+        assertEq(hc.polls()[poll].votes[2], 0);
+        vm.expectRevert(HolderClub.NoSuchPoll.selector);
+        hc.vote(poll + 1, 0, late);
+    }
+
     // helpers
+
+    function _options() internal pure returns (string[] memory options) {
+        options = new string[](3);
+        options[0] = "Hold";
+        options[1] = "Add";
+        options[2] = "Trim";
+    }
 
     bytes4 constant ISemaphore_RootUnknown = bytes4(keccak256("Semaphore__MerkleTreeRootIsNotPartOfTheGroup()"));
     bytes4 constant ISemaphore_RootExpired = bytes4(keccak256("Semaphore__MerkleTreeRootIsExpired()"));

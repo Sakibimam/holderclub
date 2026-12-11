@@ -21,6 +21,8 @@ contract HolderClub {
     uint256 public constant ROOT_TTL = 120;
     uint256 public constant POSTS_PER_DAY = 3;
     uint256 public constant MAX_POST_BYTES = 500;
+    uint256 public constant MAX_QUESTION_BYTES = 140;
+    uint256 public constant MAX_OPTION_BYTES = 40;
 
     struct Club {
         address token;
@@ -50,10 +52,20 @@ contract HolderClub {
         string text;
     }
 
+    /// Holder sentiment, one vote per member. It is not a shareholder vote and grants no company right.
+    struct Poll {
+        uint256 clubId;
+        uint64 closesAt;
+        string question;
+        string[] options;
+        uint256[] votes; // one tally per option
+    }
+
     ISemaphore public immutable semaphore;
 
     Club[] internal _clubs;
     Perk[] internal _perks;
+    Poll[] internal _polls;
     mapping(uint256 => Post[]) internal _posts;
     mapping(uint256 => mapping(address => Member)) public memberOf;
     /// Wallet per Semaphore leaf, in tree order. A removed leaf stays as address(0).
@@ -71,6 +83,8 @@ contract HolderClub {
     event PerkAdded(uint256 indexed perkId, uint256 indexed clubId);
     event Claimed(uint256 indexed perkId, bytes32 ticket);
     event Redeemed(uint256 indexed perkId, bytes32 ticket);
+    event PollOpened(uint256 indexed pollId, uint256 indexed clubId);
+    event Voted(uint256 indexed pollId, uint256 option);
 
     error NoSuchClub();
     error BadInput();
@@ -88,6 +102,8 @@ contract HolderClub {
     error SoldOut();
     error TicketTaken();
     error BadTicket();
+    error NoSuchPoll();
+    error PollClosed();
 
     constructor(ISemaphore semaphore_) {
         semaphore = semaphore_;
@@ -186,7 +202,74 @@ contract HolderClub {
         emit Redeemed(id - 1, ticket);
     }
 
+    // polls
+
+    function openPoll(uint256 clubId, string calldata question, string[] calldata options, uint64 closesAt)
+        external
+        returns (uint256)
+    {
+        if (msg.sender != _club(clubId).host) revert NotHost();
+        return _openPoll(clubId, question, options, closesAt);
+    }
+
+    /// A member opens a poll with a proof instead of a wallet, once a day.
+    function proposePoll(
+        uint256 clubId,
+        string calldata question,
+        string[] calldata options,
+        uint64 closesAt,
+        ISemaphore.SemaphoreProof calldata proof
+    ) external returns (uint256) {
+        uint256 message = uint256(keccak256(abi.encode(question, options, closesAt)));
+        _spend(_club(clubId), proposalScope(clubId, block.timestamp / 1 days), message, proof);
+        return _openPoll(clubId, question, options, closesAt);
+    }
+
+    /// One vote per member per poll. The proof's message is the option, so a relayer cannot change it.
+    function vote(uint256 pollId, uint256 option, ISemaphore.SemaphoreProof calldata proof) external {
+        if (pollId >= _polls.length) revert NoSuchPoll();
+        Poll storage p = _polls[pollId];
+        if (block.timestamp >= p.closesAt) revert PollClosed();
+        if (option >= p.options.length) revert BadInput();
+        _spend(_clubs[p.clubId], voteScope(pollId), option, proof);
+        p.votes[option]++;
+        emit Voted(pollId, option);
+    }
+
+    function _openPoll(uint256 clubId, string calldata question, string[] calldata options, uint64 closesAt)
+        internal
+        returns (uint256 pollId)
+    {
+        uint256 len = bytes(question).length;
+        if (len == 0 || len > MAX_QUESTION_BYTES || options.length < 2 || options.length > 4) revert BadInput();
+        if (closesAt <= block.timestamp) revert BadInput();
+        pollId = _polls.length;
+        Poll storage p = _polls.push();
+        p.clubId = clubId;
+        p.closesAt = closesAt;
+        p.question = question;
+        for (uint256 i = 0; i < options.length; i++) {
+            uint256 size = bytes(options[i]).length;
+            if (size == 0 || size > MAX_OPTION_BYTES) revert BadInput();
+            p.options.push(options[i]);
+            p.votes.push();
+        }
+        emit PollOpened(pollId, clubId);
+    }
+
     // views
+
+    function voteScope(uint256 pollId) public view returns (uint256) {
+        return uint256(keccak256(abi.encode("holderclub.vote", block.chainid, address(this), pollId)));
+    }
+
+    function proposalScope(uint256 clubId, uint256 day) public view returns (uint256) {
+        return uint256(keccak256(abi.encode("holderclub.propose", block.chainid, address(this), clubId, day)));
+    }
+
+    function polls() external view returns (Poll[] memory) {
+        return _polls;
+    }
 
     function postScope(uint256 clubId, uint256 day, uint256 slot) public view returns (uint256) {
         return uint256(keccak256(abi.encode("holderclub.post", block.chainid, address(this), clubId, day, slot)));
