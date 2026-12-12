@@ -4,6 +4,8 @@ node_modules
 .next
 .progress/
 out/
+launch/out/
+launch/renders/
 cache/
 broadcast/
 .tools/

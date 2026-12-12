@@ -1,33 +1,30 @@
-# X thread draft
+# X thread
 
-Post from the owner's account. Attach the Loom link to post 1. Paste the Basescan link of a real vote into post 3.
+Post from the owner's account. Tweet 1 carries launch/out/film.mp4 (9:16 cut: film-9x16.mp4). Tweets 2 to 4 carry t2, t3, t4 from launch/out/. Each tweet is at most 270 characters.
 
 **1/**
-What do people who actually hold TSLAc think this month?
+Prove you hold. Stay nobody.
 
-Holder Club answers it: one vote per proven holder on Base, and no wallet next to any answer.
+Holder Club: private clubs for verified TSLAc, NVDAc and AAPLc holders on Base. Post, vote and claim as one of them, with no wallet attached.
 
-Demo: LOOM_URL
-@buildonbase
+@buildonbase @base
 
 **2/**
-Join is one transaction. The contract reads balanceOfUI on the B20 stock token and takes a random key.
+The wallet leaves. The proof stays.
 
-Then disconnect your wallet. You will not need it again.
+It shows the club's minimum once, drops a random key in the box and goes home. The key is all the club ever sees again.
 
 **3/**
-Every vote is a Semaphore zero knowledge proof built in your browser and sent by a relayer. Tallied onchain.
+Verified-holder polls: one anonymous vote per proven holder, counted onchain with a zero knowledge proof.
 
-A real vote on Base. Look at the sender: BASESCAN_VOTE_TX
+On Base Sepolia the sender of the vote is the relayer, not the member. Holder sentiment, not a shareholder vote.
 
 **4/**
-Every poll has a share card: "TSLAc holders, verified onchain", the split, and how many members voted.
+Hosts post a perk. Holders claim it with a proof. The host admits each ticket once at the ticket desk and never learns who holds it.
 
-Same proof pins anonymous notes and claims perks. Hosts admit a ticket once and never learn who holds it.
+Redeemed once on Base Sepolia, with labelled test share tokens.
 
 **5/**
-Sell the shares and the seat closes.
+Open to holders outside the United States. Club benefits only.
 
-Holder sentiment, not a shareholder vote. Club benefits only. Open to holders outside the United States.
-
-https://holderclub.vercel.app
+holderclub.vercel.app

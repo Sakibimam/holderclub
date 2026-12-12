@@ -1,0 +1,119 @@
+product:
+  name: "Holder Club"
+  tagline: "The club knows you hold. It never learns which one you are."
+  one_liner: "Private clubs for verified tokenized stock holders on Base. Vote, post and claim as one of them."
+  url: "holderclub.vercel.app"
+  handle: "@buildonbase"
+
+brand:
+  bg: "#0f3527"
+  fg: "#f4efe2"
+  muted: "#bcd2c3"
+  accent: "#d2ac62"
+  font_family: "Cardo"
+  mood: "dark"
+
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 46
+
+proof_points:
+  - claim: "an anonymous vote on Base Sepolia, sent by the relayer, not the member"
+    receipt: "tx 0xf5559a61c2fe281f5a7a02f14293f90919613ce0d24c7f25c1f35f97dd055648, block 70906975, From 0xE7c16dcB69bd682db3559a8E7E8fFFb6e92449da (relayer), read on sepolia.basescan.org"
+    kind: "tx"
+  - claim: "the host redeems a ticket once on Base Sepolia"
+    receipt: "tx 0x07664c4ba3aa3342ed80ace6c4b759ecc452ebd246c1d3c367e752aa8a25e0e5, block 70906995, read on sepolia.basescan.org"
+    kind: "tx"
+
+music:
+  track: "assets/music/quiet-account-alt.mp3"
+  volume: 0.16
+
+scenes_hint:
+  - id: hero
+    beat: hook
+    visual: device-browser
+    route_label: "holderclub.vercel.app"
+    text: "Prove you hold.|Stay nobody."
+    asset: "capture:/hero"
+    duration_seconds: 3.4
+
+  - id: wallet
+    beat: demo
+    visual: device-browser
+    route_label: "holderclub.vercel.app/how-it-works"
+    text: "The wallet shows its shares once.|Then it leaves."
+    asset: "capture:/wallet"
+    duration_seconds: 5.6
+
+  - id: key
+    beat: demo
+    visual: device-browser
+    route_label: "holderclub.vercel.app/how-it-works"
+    text: "A key joins the club.|The wallet stays out."
+    asset: "capture:/key"
+    duration_seconds: 5
+
+  - id: notes
+    beat: demo
+    visual: device-browser
+    route_label: "holderclub.vercel.app/club/0/board"
+    text: "Notes, by proof.|Signed one of the members."
+    asset: "capture:/notes"
+    duration_seconds: 3.8
+
+  - id: polls
+    beat: demo
+    visual: device-browser
+    route_label: "holderclub.vercel.app/club/0/polls"
+    text: "Polls, by proof.|One vote per proven holder."
+    asset: "capture:/polls"
+    duration_seconds: 3.8
+
+  - id: vote
+    beat: proof
+    visual: device-browser
+    route_label: "sepolia.basescan.org  Base Sepolia"
+    text: "A vote on Base Sepolia.|The sender is the relayer."
+    asset: "capture:/vote"
+    receipt_index: 0
+    duration_seconds: 6.4
+    highlight:
+      top: 71
+      left: 3
+      width: 58
+      height: 7
+
+  - id: perks
+    beat: demo
+    visual: device-browser
+    route_label: "holderclub.vercel.app/club/0/perks"
+    text: "Perks, by proof.|A ticket only you hold."
+    asset: "capture:/perks"
+    duration_seconds: 3.8
+
+  - id: ticket
+    beat: demo
+    visual: device-browser
+    route_label: "holderclub.vercel.app/ticket"
+    text: "The host admits a ticket once.|Learns nothing else."
+    asset: "capture:/ticket"
+    duration_seconds: 3.8
+
+  - id: redeem
+    beat: proof
+    visual: device-browser
+    route_label: "sepolia.basescan.org  Base Sepolia"
+    text: "Redeemed once on Base Sepolia.|Never twice."
+    asset: "capture:/redeem"
+    receipt_index: 1
+    duration_seconds: 3.6
+
+  - id: end
+    beat: cta
+    visual: device-browser
+    route_label: "holderclub.vercel.app"
+    text: "The club knows you hold.|It never learns which one you are. {holderclub.vercel.app}"
+    asset: "capture:/end"
+    duration_seconds: 4.6
