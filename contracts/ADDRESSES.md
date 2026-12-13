@@ -4,7 +4,17 @@ Club contract, the Semaphore group it uses and the share tokens each club gates 
 
 ## Base mainnet (chain id 8453)
 
-Addresses are recorded here at deploy.
+The product contract is source verified on Sourcify (runtime exact match). The three opening clubs run on the real Coinbase tokenized stocks.
+
+| Contract | Address | Explorer |
+|---|---|---|
+| HolderClub (product contract) | `0x29c658589a96c2719029967fb7f0dac2fa5b1b40` | [basescan](https://basescan.org/address/0x29c658589a96c2719029967fb7f0dac2fa5b1b40) |
+| Semaphore v4 (real, already deployed) | `0xC10E5102A2Cc077BE3B9740Fc0Ad7e27Ff8E0245` | [basescan](https://basescan.org/address/0xC10E5102A2Cc077BE3B9740Fc0Ad7e27Ff8E0245) |
+| TSLAc club token (club 0) | `0xb2000000000000000000001e800a7f5189430cd0` | [basescan](https://basescan.org/address/0xb2000000000000000000001e800a7f5189430cd0) |
+| NVDAc club token (club 1) | `0xb20000000000000000000078ee7ce2fe4908108c` | [basescan](https://basescan.org/address/0xb20000000000000000000078ee7ce2fe4908108c) |
+| AAPLc club token (club 2) | `0xb200000000000000000000c2e324d24d7eecd1fb` | [basescan](https://basescan.org/address/0xb200000000000000000000c2e324d24d7eecd1fb) |
+
+Deploy transaction [`0x97da0333a6d7ee9b066bada9d77f633dc795719adc799e4bc0a3d5daf9a13101`](https://basescan.org/tx/0x97da0333a6d7ee9b066bada9d77f633dc795719adc799e4bc0a3d5daf9a13101) in block 69736294. The deployer opened all three clubs, each with one perk and one poll.
 
 ## Base Sepolia (chain id 84532)
 
