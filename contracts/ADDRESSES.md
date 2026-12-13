@@ -1,6 +1,6 @@
-# Holder Club deployments
+# Holder Club addresses
 
-This file is the canonical list of deployed contract addresses for Holder Club. Every new deployment is added here.
+Club contract, the Semaphore group it uses and the share tokens each club gates on.
 
 ## Base mainnet (chain id 8453)
 
