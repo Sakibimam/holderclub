@@ -1,0 +1,72 @@
+{
+ "account": "holderclub_base",
+ "items": [
+  {
+   "id": "ep01",
+   "video": "/Users/kamal/Desktop/holderclub/launch/series/ep01.mp4",
+   "text": "One club per listed stock: TSLAc, NVDAc and AAPLc on Base. The door asks for 0.01 share, which was $3.93, $1.42 and $3.38 on 19 December. https://holderclub.vercel.app @buildonbase",
+   "topic": "one club per listed stock",
+   "sources": [
+    "0.01 share, $3.93 (TSLAc), $1.42 (NVDAc), $3.38 (AAPLc): holderclub.vercel.app/clubs, \"To get in\" rows, read 2026-12-19 04:21 UTC at Base block 72318123"
+   ]
+  },
+  {
+   "id": "ep02",
+   "video": "/Users/kamal/Desktop/holderclub/launch/series/ep02.mp4",
+   "text": "Would an address get in? Paste it at the door. The page reads the balance from each token. Nothing is signed and nothing is sent. https://holderclub.vercel.app",
+   "topic": "door check for any address",
+   "sources": [
+    "No figure in copy. Behaviour: holderclub.vercel.app/clubs door check, read 2026-12-19 04:21 UTC at Base block 72318526"
+   ]
+  },
+  {
+   "id": "ep07",
+   "video": "/Users/kamal/Desktop/holderclub/launch/series/ep07.mp4",
+   "text": "Borrowed shares do not open this door. A seat is taken at least 60 seconds after joining, the balance is read again, and anyone can remove a member who falls below the minimum.",
+   "topic": "seats follow shares you keep",
+   "sources": [
+    "60 seconds: holderclub.vercel.app/club/0/members, read 2026-12-19 04:21 UTC; SEASON() = 60 on the Sepolia club contract, Base Sepolia RPC https://sepolia.base.org, re-read 2026-12-19 at block 73708836",
+    "Join block 70906632 (from the video): Base Sepolia RPC https://sepolia.base.org, re-read 2026-12-19 at block 73708836; activate block 70906950: club contract Transactions tab, sepolia.basescan.org, read 2026-12-19"
+   ]
+  },
+  {
+   "id": "ep03",
+   "video": "/Users/kamal/Desktop/holderclub/launch/series/ep03.mp4",
+   "text": "What a club vote leaves on chain: the poll and a count, no wallet. Shown on Base Sepolia with test tokens. Club polls are holder sentiment, not shareholder votes.",
+   "topic": "what a vote leaves onchain",
+   "sources": [
+    "Vote tx 0xf5559a61...055648, block 70906975, from the relayer: Base Sepolia RPC https://sepolia.base.org, re-read 2026-12-19 at block 73708836; Voted(proposalId, voteCount) log: sepolia.basescan.org Logs tab, read 2026-12-19"
+   ]
+  },
+  {
+   "id": "ep05",
+   "video": "/Users/kamal/Desktop/holderclub/launch/series/ep05.mp4",
+   "text": "Notes on the club board carry no author. The contract returns a time and a text, and on Base Sepolia the relayer sends the post. Members get 3 a day. https://holderclub.vercel.app",
+   "topic": "club notes without an author",
+   "sources": [
+    "3 a day: holderclub.vercel.app/club/0/board, read 2026-12-19 04:21 UTC",
+    "latestPosts(0,5) returns (at, text); post tx block 70906963 from the relayer: Base Sepolia RPC https://sepolia.base.org, re-read 2026-12-19 at block 73708836"
+   ]
+  },
+  {
+   "id": "ep06",
+   "video": "/Users/kamal/Desktop/holderclub/launch/series/ep06.mp4",
+   "text": "A perk claim writes a ticket hash to the chain, not a wallet. On Base Sepolia that ticket was redeemed, the contract marks it used, and a wrong code reverts.",
+   "topic": "perk tickets get redeemed onchain",
+   "sources": [
+    "Claim tx block 70906987, redeem tx block 70906995, ticketRedeemed = true, wrong code reverts BadTicket(): Base Sepolia RPC https://sepolia.base.org, re-read 2026-12-19 at block 73708836",
+    "Ticket hash and no wallet in the Claimed log: sepolia.basescan.org Logs tab, read 2026-12-19"
+   ]
+  },
+  {
+   "id": "ep04",
+   "video": "/Users/kamal/Desktop/holderclub/launch/series/ep04.mp4",
+   "text": "On our Base Sepolia record, one transaction to the club contract came from a member wallet: the join. The note, the vote and the ticket claim were sent by the relayer. @base",
+   "topic": "what the relayer actually sends",
+   "sources": [
+    "Join block 70906632 from 0xfFB298cE...6ff23FF49; post 70906963, vote 70906975, claim 70906987 from 0xE7c16dcB...6e92449da: Base Sepolia RPC https://sepolia.base.org, re-read 2026-12-19 at block 73708836",
+    "15 transactions, one from a member wallet: sepolia.basescan.org/address/0x29c658589a96c2719029967fb7f0dac2fa5b1b40, Transactions tab, read 2026-12-19"
+   ]
+  }
+ ]
+}

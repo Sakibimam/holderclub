@@ -13,3 +13,8 @@ broadcast/
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+launch/series/*.mp4
+launch/series/renders/
+launch/series/work/
+launch/series/caps/
+launch/series/frames/

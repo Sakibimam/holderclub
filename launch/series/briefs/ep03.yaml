@@ -1,0 +1,78 @@
+# ep03 a vote leaves no wallet. launch-video brief schema (product, brand, platform, proof_points, scenes_hint) plus compositor keys
+# per scene: asset (png under launch/series), cam/to = [x,y,width] in css px of the 1440px capture, highlight = {key|rect, at, until}, plate = left-margin label.
+product:
+  name: "Holder Club"
+  tagline: "The club knows you hold. It never learns which one you are."
+  one_liner: "Private clubs for verified tokenized stock holders on Base."
+  url: "holderclub.vercel.app"
+  handle: "@holderclub_base"
+brand:
+  bg: "#0f3527"
+  fg: "#f4efe2"
+  muted: "#bcd2c3"
+  accent: "#d2ac62"
+  font_family: "Cardo"
+  mood: "dark"
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+proof_points:
+  - claim: "an anonymous vote on Base Sepolia, sent by the relayer, not the member"
+    receipt: "tx 0xf5559a61c2fe281f5a7a02f14293f90919613ce0d24c7f25c1f35f97dd055648, block 70906975, From 0xE7c16dcB69bd682db3559a8E7E8fFFb6e92449da (relayer), read on sepolia.basescan.org 2026-12-19"
+    kind: "tx"
+scenes_hint:
+  - id: one
+    beat: hook
+    visual: device-browser
+    asset: caps/live-polls.png
+    text: "One vote per poll.|Nobody sees which was yours."
+    cam: [845, 388, 465]
+    to: [855, 398, 445]
+    duration_seconds: 4.5
+    highlight:
+      - {key: side, at: 0.7, pad: 12}
+    plate: "LIVE APP"
+  - id: sender
+    beat: proof
+    visual: device-browser
+    asset: caps/r-vote-ov.png
+    text: "The sender is the relayer.|Not the member."
+    cam: [0, 0, 765]
+    to: [6, 4, 752]
+    duration_seconds: 5
+    highlight:
+      - {key: "fromLbl+fromVal", at: 0.9, pad: 14}
+    plate: "BASE SEPOLIA"
+  - id: log
+    beat: proof
+    visual: device-browser
+    asset: caps/r-vote-logs.png
+    text: "The log holds a poll and a count.|No wallet."
+    cam: [0, 0, 856]
+    to: [6, 8, 844]
+    duration_seconds: 5.5
+    highlight:
+      - {rect: [84,190,756,28], at: 0.6, until: 3.0, pad: 10}
+      - {key: data, at: 3.2, pad: 10}
+    plate: "BASE SEPOLIA"
+  - id: sentiment
+    beat: demo
+    visual: device-browser
+    asset: caps/r-sentiment.png
+    text: "Club polls are holder sentiment.|Not a shareholder vote."
+    cam: [0, 0, 720]
+    to: [6, 4, 700]
+    duration_seconds: 4.5
+    highlight:
+      - {key: disc, at: 0.6, pad: 12}
+    plate: "LIVE APP"
+  - id: end
+    beat: cta
+    visual: device-browser
+    asset: caps/live-home.png
+    text: "Holder Club|holderclub.vercel.app"
+    cam: [0, 0, 1440]
+    to: [0, 0, 1440]
+    duration_seconds: 3
+    plate: "LIVE APP"

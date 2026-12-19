@@ -1,0 +1,66 @@
+# ep02 check any address. launch-video brief schema (product, brand, platform, proof_points, scenes_hint) plus compositor keys
+# per scene: asset (png under launch/series), cam/to = [x,y,width] in css px of the 1440px capture, highlight = {key|rect, at, until}, plate = left-margin label.
+product:
+  name: "Holder Club"
+  tagline: "The club knows you hold. It never learns which one you are."
+  one_liner: "Private clubs for verified tokenized stock holders on Base."
+  url: "holderclub.vercel.app"
+  handle: "@holderclub_base"
+brand:
+  bg: "#0f3527"
+  fg: "#f4efe2"
+  muted: "#bcd2c3"
+  accent: "#d2ac62"
+  font_family: "Cardo"
+  mood: "dark"
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+proof_points:
+  - claim: "the door check reads the balance of any Base address from each token and signs nothing"
+    receipt: "holderclub.vercel.app/clubs, address typed live into the door check, captured 2026-12-19, balances read from the tokens by the page"
+    kind: screenshot
+scenes_hint:
+  - id: ask
+    beat: hook
+    visual: device-browser
+    asset: caps/live-clubs.png
+    text: "Check any Base address.|Nothing is signed."
+    cam: [715, 785, 585]
+    to: [730, 792, 555]
+    duration_seconds: 5
+    highlight:
+      - {key: door, at: 0.8, pad: 14}
+    plate: "LIVE APP"
+  - id: answer
+    beat: demo
+    visual: device-browser
+    asset: caps/live-door.png
+    text: "The tokens answer.|Door opens for all three."
+    cam: [715, 785, 585]
+    to: [728, 795, 560]
+    duration_seconds: 5.5
+    highlight:
+      - {key: rows, at: 0.8, pad: 12}
+    plate: "LIVE APP"
+  - id: reads
+    beat: demo
+    visual: device-browser
+    asset: caps/r-reads.png
+    text: "The page reads the balance.|Nothing is sent."
+    cam: [0, 0, 560]
+    to: [5, 3, 548]
+    duration_seconds: 4.5
+    highlight:
+      - {key: doorText, at: 0.6, pad: 12}
+    plate: "LIVE APP"
+  - id: end
+    beat: cta
+    visual: device-browser
+    asset: caps/live-home.png
+    text: "Holder Club|holderclub.vercel.app"
+    cam: [0, 0, 1440]
+    to: [0, 0, 1440]
+    duration_seconds: 3
+    plate: "LIVE APP"

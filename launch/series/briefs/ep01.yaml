@@ -1,0 +1,64 @@
+# ep01 one club per stock. launch-video brief schema (product, brand, platform, proof_points, scenes_hint) plus compositor keys
+# per scene: asset (png under launch/series), cam/to = [x,y,width] in css px of the 1440px capture, highlight = {key|rect, at, until}, plate = left-margin label.
+product:
+  name: "Holder Club"
+  tagline: "The club knows you hold. It never learns which one you are."
+  one_liner: "Private clubs for verified tokenized stock holders on Base."
+  url: "holderclub.vercel.app"
+  handle: "@holderclub_base"
+brand:
+  bg: "#0f3527"
+  fg: "#f4efe2"
+  muted: "#bcd2c3"
+  accent: "#d2ac62"
+  font_family: "Cardo"
+  mood: "dark"
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+proof_points:
+  - claim: "three clubs, one per tokenized stock, with the door minimum in shares and dollars"
+    receipt: "holderclub.vercel.app/clubs, captured 2026-12-19, figures read from the club contract, the tokens and Chainlink at the block the page prints"
+    kind: "screenshot"
+scenes_hint:
+  - id: doors
+    beat: hook
+    visual: device-browser
+    asset: caps/r-doors.png
+    text: "One club per stock.|Three doors on Base."
+    cam: [0, 0, 1200]
+    to: [25, 14, 1150]
+    duration_seconds: 4.5
+    plate: "LIVE APP"
+  - id: tsla
+    beat: demo
+    visual: device-browser
+    asset: caps/r-doors.png
+    text: "To get in: 0.01 share.|$3.93 for TSLAc on 19 Dec."
+    cam: [50, 281, 470]
+    to: [50, 304, 392]
+    duration_seconds: 4.5
+    highlight: {key: tslaRow, at: 0.8}
+    plate: "LIVE APP"
+  - id: others
+    beat: demo
+    visual: device-browser
+    asset: caps/r-doors.png
+    text: "$1.42 for NVDAc.|$3.38 for AAPLc."
+    cam: [430, 204, 760]
+    to: [445, 251, 725]
+    duration_seconds: 5
+    highlight:
+      - {key: nvdaRow, at: 0.6, until: 2.4}
+      - {key: aaplRow, at: 2.6}
+    plate: "LIVE APP"
+  - id: end
+    beat: cta
+    visual: device-browser
+    asset: caps/live-home.png
+    text: "Holder Club|holderclub.vercel.app"
+    cam: [0, 0, 1440]
+    to: [0, 0, 1440]
+    duration_seconds: 3
+    plate: "LIVE APP"

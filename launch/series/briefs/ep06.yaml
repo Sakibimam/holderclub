@@ -1,0 +1,77 @@
+# ep06 a ticket passes once. launch-video brief schema (product, brand, platform, proof_points, scenes_hint) plus compositor keys
+# per scene: asset (png under launch/series), cam/to = [x,y,width] in css px of the 1440px capture, highlight = {key|rect, at, until}, plate = left-margin label.
+product:
+  name: "Holder Club"
+  tagline: "The club knows you hold. It never learns which one you are."
+  one_liner: "Private clubs for verified tokenized stock holders on Base."
+  url: "holderclub.vercel.app"
+  handle: "@holderclub_base"
+brand:
+  bg: "#0f3527"
+  fg: "#f4efe2"
+  muted: "#bcd2c3"
+  accent: "#d2ac62"
+  font_family: "Cardo"
+  mood: "dark"
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+proof_points:
+  - claim: "a perk ticket is claimed once and redeemed once on Base Sepolia"
+    receipt: "claim tx 0x6bcc85d08aea8257857aba27ca357cc6789a00a726b9047a791ebc08e37a86cb block 70906987; redeem tx 0x07664c4ba3aa3342ed80ace6c4b759ecc452ebd246c1d3c367e752aa8a25e0e5 block 70906995; ticketRedeemed read true at block 73660029"
+    kind: "tx"
+scenes_hint:
+  - id: stub
+    beat: hook
+    visual: device-browser
+    asset: caps/r-perk.png
+    text: "A perk is a ticket.|One claim per seat."
+    cam: [0, 0, 680]
+    to: [8, 8, 660]
+    duration_seconds: 4.5
+    highlight:
+      - {key: stub, at: 0.7, pad: 10}
+    plate: "LIVE APP"
+  - id: claim
+    beat: proof
+    visual: device-browser
+    asset: caps/r-claim-logs.png
+    text: "The claim logs a ticket hash.|No wallet."
+    cam: [0, 0, 856]
+    to: [6, 8, 844]
+    duration_seconds: 5.5
+    highlight:
+      - {rect: [84,190,756,28], at: 0.6, until: 3.0, pad: 10}
+      - {key: data, at: 3.2, pad: 10}
+    plate: "BASE SEPOLIA"
+  - id: redeem
+    beat: proof
+    visual: device-browser
+    asset: caps/r-redeem.png
+    text: "The host redeems the ticket.|Success on Base Sepolia."
+    cam: [0, 0, 920]
+    to: [8, 5, 904]
+    duration_seconds: 4.5
+    highlight:
+      - {key: fn, at: 0.6, until: 2.4, pad: 12}
+      - {rect: [362,275,74,23], at: 2.5, pad: 10}
+    plate: "BASE SEPOLIA"
+  - id: spent
+    beat: proof
+    visual: device-browser
+    asset: caps/card-ep06.png
+    text: "A redeemed ticket stays redeemed.|The chain says so."
+    cam: [0,0,1440]
+    to: [60,40,1320]
+    duration_seconds: 5
+    plate: "BASE SEPOLIA"
+  - id: end
+    beat: cta
+    visual: device-browser
+    asset: caps/live-home.png
+    text: "Holder Club|holderclub.vercel.app"
+    cam: [0, 0, 1440]
+    to: [0, 0, 1440]
+    duration_seconds: 3
+    plate: "LIVE APP"

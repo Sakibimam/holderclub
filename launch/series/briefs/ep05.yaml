@@ -1,0 +1,75 @@
+# ep05 notes with no wallet attached. launch-video brief schema (product, brand, platform, proof_points, scenes_hint) plus compositor keys
+# per scene: asset (png under launch/series), cam/to = [x,y,width] in css px of the 1440px capture, highlight = {key|rect, at, until}, plate = left-margin label.
+product:
+  name: "Holder Club"
+  tagline: "The club knows you hold. It never learns which one you are."
+  one_liner: "Private clubs for verified tokenized stock holders on Base."
+  url: "holderclub.vercel.app"
+  handle: "@holderclub_base"
+brand:
+  bg: "#0f3527"
+  fg: "#f4efe2"
+  muted: "#bcd2c3"
+  accent: "#d2ac62"
+  font_family: "Cardo"
+  mood: "dark"
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+proof_points:
+  - claim: "the board contract returns notes as (time, text) with no author field, and the relayer posts them"
+    receipt: "latestPosts(0,5) eth_call on 0x29c658589a96c2719029967fb7f0dac2fa5b1b40 at Base Sepolia block 73660029; post tx 0xc67e4d74fb479513a1021bf6ab5f6f0a0014873164376273dbcf77ba34861a7a block 70906963 on sepolia.basescan.org"
+    kind: "tx"
+scenes_hint:
+  - id: board
+    beat: hook
+    visual: device-browser
+    asset: caps/live-board.png
+    text: "Notes on the club board.|3 a day, 500 bytes each."
+    cam: [845, 388, 465]
+    to: [855, 398, 445]
+    duration_seconds: 4.5
+    highlight:
+      - {key: rule, at: 0.8, pad: 12}
+    plate: "LIVE APP"
+  - id: sign
+    beat: demo
+    visual: device-browser
+    asset: caps/live-board.png
+    text: "Signed one of the members.|No wallet attached."
+    cam: [128, 718, 400]
+    to: [138, 722, 380]
+    duration_seconds: 4
+    highlight:
+      - {key: sig, at: 0.6, pad: 10}
+    plate: "LIVE APP"
+  - id: poster
+    beat: proof
+    visual: device-browser
+    asset: caps/r-post-ov.png
+    text: "The note posts from the relayer.|Not from a member."
+    cam: [0, 0, 765]
+    to: [6, 4, 752]
+    duration_seconds: 4.5
+    highlight:
+      - {key: "fromLbl+fromVal", at: 0.8, pad: 14}
+    plate: "BASE SEPOLIA"
+  - id: noauthor
+    beat: proof
+    visual: device-browser
+    asset: caps/card-ep05.png
+    text: "A note is a time and text.|No author field."
+    cam: [0,0,1440]
+    to: [60,40,1320]
+    duration_seconds: 5
+    plate: "BASE SEPOLIA"
+  - id: end
+    beat: cta
+    visual: device-browser
+    asset: caps/live-home.png
+    text: "Holder Club|holderclub.vercel.app"
+    cam: [0, 0, 1440]
+    to: [0, 0, 1440]
+    duration_seconds: 3
+    plate: "LIVE APP"

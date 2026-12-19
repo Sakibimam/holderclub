@@ -1,0 +1,78 @@
+# ep07 seats follow shares. launch-video brief schema (product, brand, platform, proof_points, scenes_hint) plus compositor keys
+# per scene: asset (png under launch/series), cam/to = [x,y,width] in css px of the 1440px capture, highlight = {key|rect, at, until}, plate = left-margin label.
+product:
+  name: "Holder Club"
+  tagline: "The club knows you hold. It never learns which one you are."
+  one_liner: "Private clubs for verified tokenized stock holders on Base."
+  url: "holderclub.vercel.app"
+  handle: "@holderclub_base"
+brand:
+  bg: "#0f3527"
+  fg: "#f4efe2"
+  muted: "#bcd2c3"
+  accent: "#d2ac62"
+  font_family: "Cardo"
+  mood: "dark"
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+proof_points:
+  - claim: "a seat is taken at least 60 seconds after joining and the balance is read again"
+    receipt: "holderclub.vercel.app/club/0/members How seats work, captured 2026-12-19; Base Sepolia join row block 70906632 and activate row block 70906950 on the club contract Transactions tab; SEASON() = 60 read at block 73660029"
+    kind: "screenshot"
+scenes_hint:
+  - id: season
+    beat: hook
+    visual: device-browser
+    asset: caps/r-season.png
+    text: "A seat waits 60 seconds.|The balance is read again."
+    cam: [0, 0, 620]
+    to: [6, 4, 600]
+    duration_seconds: 5
+    highlight:
+      - {key: season, at: 0.7, pad: 10}
+    plate: "LIVE APP"
+  - id: borrowed
+    beat: demo
+    visual: device-browser
+    asset: caps/r-season.png
+    text: "Borrowed shares|do not count."
+    cam: [0, 45, 590]
+    to: [4, 50, 582]
+    duration_seconds: 3.5
+    highlight:
+      - {key: borrowed, at: 0.5, pad: 10}
+    plate: "LIVE APP"
+  - id: blocks
+    beat: proof
+    visual: device-browser
+    asset: caps/contract.png
+    text: "Join at block 70,906,632.|Seated at block 70,906,950."
+    cam: [40, 690, 815]
+    to: [48, 708, 806]
+    duration_seconds: 5
+    highlight:
+      - {key: join, at: 0.6, until: 2.7, pad: 6}
+      - {key: activate, at: 2.8, pad: 6}
+    plate: "BASE SEPOLIA"
+  - id: sell
+    beat: demo
+    visual: device-browser
+    asset: caps/r-sell.png
+    text: "Sell, and the seat closes.|Anyone can remove a member below the minimum."
+    cam: [0, 0, 620]
+    to: [6, 4, 600]
+    duration_seconds: 5
+    highlight:
+      - {key: sell, at: 0.7, pad: 10}
+    plate: "LIVE APP"
+  - id: end
+    beat: cta
+    visual: device-browser
+    asset: caps/live-home.png
+    text: "Holder Club|holderclub.vercel.app"
+    cam: [0, 0, 1440]
+    to: [0, 0, 1440]
+    duration_seconds: 3
+    plate: "LIVE APP"

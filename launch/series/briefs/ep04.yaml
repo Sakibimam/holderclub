@@ -1,0 +1,77 @@
+# ep04 what the relayer does. launch-video brief schema (product, brand, platform, proof_points, scenes_hint) plus compositor keys
+# per scene: asset (png under launch/series), cam/to = [x,y,width] in css px of the 1440px capture, highlight = {key|rect, at, until}, plate = left-margin label.
+product:
+  name: "Holder Club"
+  tagline: "The club knows you hold. It never learns which one you are."
+  one_liner: "Private clubs for verified tokenized stock holders on Base."
+  url: "holderclub.vercel.app"
+  handle: "@holderclub_base"
+brand:
+  bg: "#0f3527"
+  fg: "#f4efe2"
+  muted: "#bcd2c3"
+  accent: "#d2ac62"
+  font_family: "Cardo"
+  mood: "dark"
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+proof_points:
+  - claim: "the club contract on Base Sepolia lists 15 transactions, one from a member wallet (the join) and the rest from the relayer"
+    receipt: "sepolia.basescan.org/address/0x29c658589a96c2719029967fb7f0dac2fa5b1b40 Transactions tab, read 2026-12-19; rows at blocks 70906632 (member, join) and 70906950 to 70906995 (relayer)"
+    kind: "screenshot"
+scenes_hint:
+  - id: list
+    beat: proof
+    visual: device-browser
+    asset: caps/contract.png
+    text: "15 transactions to the club contract.|On Base Sepolia."
+    cam: [20,470,890]
+    to: [25,485,880]
+    duration_seconds: 4.5
+    highlight:
+      - {rect: [57,488,285,26], at: 0.8, pad: 8}
+    plate: "BASE SEPOLIA"
+  - id: member
+    beat: proof
+    visual: device-browser
+    asset: caps/contract.png
+    text: "One came from a member wallet.|The join."
+    cam: [35,690,820]
+    to: [45,720,805]
+    duration_seconds: 4.5
+    highlight:
+      - {key: join, at: 0.7, pad: 6}
+    plate: "BASE SEPOLIA"
+  - id: relayer
+    beat: proof
+    visual: device-browser
+    asset: caps/contract.png
+    text: "Notes, votes and tickets|all come from the relayer."
+    cam: [20,540,835]
+    to: [35,560,818]
+    duration_seconds: 5
+    highlight:
+      - {rect: [41,570,1358,192], at: 0.7, pad: 6}
+    plate: "BASE SEPOLIA"
+  - id: pays
+    beat: demo
+    visual: device-browser
+    asset: caps/r-pays.png
+    text: "Your wallet signs once.|The relayer does the rest."
+    cam: [0, 0, 412]
+    to: [4, 2, 404]
+    duration_seconds: 5
+    highlight:
+      - {key: relayer, at: 0.7, pad: 12}
+    plate: "LIVE APP"
+  - id: end
+    beat: cta
+    visual: device-browser
+    asset: caps/live-home.png
+    text: "Holder Club|holderclub.vercel.app"
+    cam: [0, 0, 1440]
+    to: [0, 0, 1440]
+    duration_seconds: 3
+    plate: "LIVE APP"
